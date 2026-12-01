@@ -951,6 +951,7 @@ select {
               <span class="flex-1">1. 各稅核定資料</span>
               <span class="flex items-center gap-2 flex-shrink-0">
                 <span class="text-xs bg-orange-100 text-orange-800 px-2 py-0.5 rounded font-bold">跨區局</span>
+                <span class="text-xs bg-red-100 text-red-800 px-2 py-0.5 rounded font-bold">跨轄區</span>
                 <span class="text-slate-400 font-bold">❯</span>
               </span>
             </button>
@@ -3075,7 +3076,11 @@ withholding_setup: {
       const scopeContainer = document.getElementById('selectedItemScope');
       if (!scopeContainer) return;
 
-      const scopeText = itemScopeLabels[itemKey] || "";
+      const taxTypeSelect = document.getElementById("taxTypeSelect");
+      const isBusinessTaxScope = itemKey === "tax_history"
+          && taxTypeSelect
+          && taxTypeSelect.value === "business_tax";
+      const scopeText = isBusinessTaxScope ? "跨轄區" : (itemScopeLabels[itemKey] || "");
       if (!scopeText) {
         scopeContainer.innerHTML = "";
         return;
@@ -3298,6 +3303,8 @@ function renderChecklist() {
 
     // 「各稅核定資料」需先選擇業別，並依業別載入既有申請人與文件資料。
     const taxTypeSelect = document.getElementById("taxTypeSelect");
+    // 第三頁選擇「9. 營業稅核定資料」時，標籤改為「跨轄區」；其他業別維持原標籤。
+    updateSelectedItemScope(currentSelectedItemKey);
     if (currentSelectedItemKey === "tax_history" && (!taxTypeSelect || !taxTypeSelect.value)) {
         const specialNotesPlaceholder = document.getElementById("specialNotes");
         const taxHistoryNoticePlaceholder = document.getElementById("taxHistoryNotice");
