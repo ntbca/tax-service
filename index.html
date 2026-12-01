@@ -805,6 +805,8 @@ select {
       width: 100%;
       display: flex;
       justify-content: flex-end;
+      gap: 0.5rem;
+      flex-wrap: wrap;
       text-align: right;
     }
     #selectedItemScope > span {
@@ -1065,12 +1067,16 @@ select {
             <button type="button" onclick="selectItem('instant_notify')" class="service-item-button block p-3 hover:bg-other-50 text-slate-700 hover:text-other-700 rounded transition-colors text-min-14 font-semibold flex items-center justify-between gap-2">
               <span class="flex-1">1. 查調即時通知</span>
               <span class="flex items-center gap-2 flex-shrink-0">
+                <span class="text-xs bg-orange-100 text-orange-800 px-2 py-0.5 rounded font-bold">跨區局</span>
                 <span class="text-slate-400 font-bold">❯</span>
               </span>
             </button>
             <button type="button" onclick="selectItem('other_proxy_restriction')" class="service-item-button block p-3 hover:bg-other-50 text-slate-700 hover:text-other-700 rounded transition-colors text-min-14 font-semibold flex items-center justify-between gap-2">
               <span class="flex-1">2. 限制他人代理本人查調所得、財產資料</span>
-              <span class="text-slate-400 font-bold">❯</span>
+              <span class="flex items-center gap-2 flex-shrink-0">
+                <span class="text-xs bg-orange-100 text-orange-800 px-2 py-0.5 rounded font-bold">跨區局</span>
+                <span class="text-slate-400 font-bold">❯</span>
+              </span>
             </button>
           </div>
         </div>
@@ -1863,7 +1869,7 @@ function getStdIdText() {
         ],
         minor: [
             "ID_CARD_WITH_STAMP",
-            "附有詳細記事戶口名簿 或 詳細記事戶籍謄本<br><span class='text-xs text-slate-600 block mt-1.5 leading-relaxed'>① 倘父母離婚者，由擔任親權行使之父或母之一方代為申請時，應出具相關證明文件 ( 如父母雙方之協議書或法院判決書或戶口名簿等載有監護人資料 ) 免附他方之授權書或委任書或同意書，惟經協議，由雙方共同行使或負擔時，仍應由法定代理人（父母）2人共同簽章代為申請。<br><br>② 因離婚而約定子女由一方監護，倘任監護之一方死亡者，由他方代為申請時，應出具相關證明文件，如父母雙方之協議書或法院判決書或戶口名簿等及任監護之一方之死亡診斷證明書或載有死亡日期之戶口名簿影本等，簽章代為申請，免附授權書。<br><br>③父母均不能行使或死亡時，依民法第1094條規定順位之法定監護人或法院依聲請選定之監護人代為申請時，應出具相關證明文件，如司法機關之裁定書暨其確定證明書，簽章代為申請，免附授權書。</span>"
+            "附有詳細記事戶口名簿 或 詳細記事戶籍謄本<br><span class='text-xs text-slate-600 block mt-1.5 leading-relaxed'>① 倘父母離婚者，由擔任親權行使之父或母之一方代為申請時，應出具相關證明文件 ( 如父母雙方之協議書或法院判決書或戶口名簿等載有監護人資料 ) 免附他方之授權書或委任書或同意書，惟經協議，由雙方共同行使或負擔時，仍應由法定代理人（父母）2人共同簽章代為申請。<br><br>② 因離婚而約定子女由一方監護，倘任監護之一方死亡者，由他方代為申請時，應出具相關證明文件，如父母雙方之協議書或法院判決書或戶口名簿等及任監護之一方之死亡診斷證明書或載有死亡日期之戶口名簿影本等，簽章代為申請，免附授權書。<br><br>③父母均不能行使或死亡時，依民法第1094條規定順位之法定監護人或法院依聲請選定之監護人代為申請時，應出具相關證明文件，如司法機關之裁定書暨其確定證明書，簽章代為申請，免附授權書。</span><br><br><span class='text-xs text-slate-600 block mt-1.5 leading-relaxed'>&#42;依家事事件法第169條第1項規定：「監護宣告之裁定，於裁定送達或當庭告知法院選定之監護人時發生效力」，故監護人檢附民事裁定書即可查調，得不必附確定證明書。</span>"
         ],
         estate: [
             "被繼承人死亡除戶資料（如：死亡診斷證明書或載有死亡日期之戶口名簿影本；已辦竣死亡登記者<u>免附<b>除戶相關資料</b></u> ）※註：如已備妥相關除戶書證影本一併出示，可加速臨櫃查驗與審核時間", 
@@ -1917,7 +1923,7 @@ function getStdIdText() {
                   name: "監護人（代查調受監護宣告人）",
                   docs: [
                     "ID_CARD_GUARDIAN",
-                    "附有受監護人法院裁定監護記事之戶口名簿或戶籍謄本或法院民事裁定及確定證明"
+                    "附有受監護人法院裁定監護記事之戶口名簿或戶籍謄本或法院民事裁定及確定證明<br><br><span class='text-xs text-slate-600 block mt-1.5 leading-relaxed'>&#42;依家事事件法第169條第1項規定：「監護宣告之裁定，於裁定送達或當庭告知法院選定之監護人時發生效力」，故監護人檢附民事裁定書即可查調，得不必附確定證明書。</span>"
                   ], img: "所得財產.jpg"
                 },
                 { 
@@ -1949,7 +1955,7 @@ function getStdIdText() {
                   name: "監護人（代查調受監護宣告人）",
                   docs: [
                     "ID_CARD_GUARDIAN",
-                    "附有受監護人法院裁定監護記事之戶口名簿或戶籍謄本或法院民事裁定及確定證明"
+                    "附有受監護人法院裁定監護記事之戶口名簿或戶籍謄本或法院民事裁定及確定證明<br><br><span class='text-xs text-slate-600 block mt-1.5 leading-relaxed'>&#42;依家事事件法第169條第1項規定：「監護宣告之裁定，於裁定送達或當庭告知法院選定之監護人時發生效力」，故監護人檢附民事裁定書即可查調，得不必附確定證明書。</span>"
                   ], img: "所得財產.jpg"
                 },
                 {
@@ -2088,7 +2094,7 @@ withholding_setup: {
         mainland_citizen_HeirProof: ["ID_CARD_MAINLAND_HEIR", "被繼承人死亡除戶資料（如：死亡診斷證明書或載有死亡日期之戶口名簿影本；已辦竣死亡登記者<u>免附<b>除戶相關資料</b></u> ）※註：如已備妥相關除戶書證影本一併出示，可加速臨櫃查驗與審核時間", "與被繼承人親屬關係證明文件", "如非配偶或民法第1138條第一順位繼承人時，尚應檢附與被繼承人之關係證明及加蓋申請人印章之繼承系統表正本"],
         mainland_spouse_HeirProof: ["ID_CARD_MAINLAND_SPOUSE", "被繼承人死亡除戶資料（如：死亡診斷證明書或載有死亡日期之戶口名簿影本；已辦竣死亡登記者<u>免附<b>除戶相關資料</b></u> ）※註：如已備妥相關除戶書證影本一併出示，可加速臨櫃查驗與審核時間", "與被繼承人親屬關係證明文件", "如非配偶或民法第1138條第一順位繼承人時，尚應檢附與被繼承人之關係證明及加蓋申請人印章之繼承系統表正本"],
         foreign_HeirProof: ["ID_CARD_FOREIGN_HEIR", "被繼承人死亡除戶資料（如：死亡診斷證明書或載有死亡日期之戶口名簿影本；已辦竣死亡登記者<u>免附<b>除戶相關資料</b></u> ）※註：如已備妥相關除戶書證影本一併出示，可加速臨櫃查驗與審核時間", "與被繼承人親屬關係證明文件（國外出具之與被繼承人親屬關係證明文件，且經我國當地駐外機構簽證證明）（需附中文譯本）", "如非配偶或民法第1138條第一順位繼承人時，尚應檢附與被繼承人之關係證明及加蓋申請人印章之繼承系統表正本"],
-        minor: ["ID_CARD_WITH_STAMP", "附有詳細記事戶口名簿 或 詳細記事戶籍謄本<br><span class='text-xs text-slate-600 block mt-1.5 leading-relaxed'>① 倘父母離婚者，由擔任親權行使之父或母之一方代為申請時，應出具相關證明文件 ( 如父母雙方之協議書或法院判決書或戶口名簿等載有監護人資料 ) 免附他方之授權書或委任書或同意書，惟經協議，由雙方共同行使或負擔時，仍應由法定代理人（父母）2人共同簽章代為申請。<br><br>② 因離婚而約定子女由一方監護，倘任監護之一方死亡者，由他方代為申請時，應出具相關證明文件，如父母雙方之協議書或法院判決書或戶口名簿等及任監護之一方之死亡診斷證明書或載有死亡日期之戶口名簿影本等，簽章代為申請，免附授權書。<br><br>③父母均不能行使或死亡時，依民法第1094條規定順位之法定監護人或法院依聲請選定之監護人代為申請時，應出具相關證明文件，如司法機關之裁定書暨其確定證明書，簽章代為申請，免附授權書。</span>"]
+        minor: ["ID_CARD_WITH_STAMP", "附有詳細記事戶口名簿 或 詳細記事戶籍謄本<br><span class='text-xs text-slate-600 block mt-1.5 leading-relaxed'>① 倘父母離婚者，由擔任親權行使之父或母之一方代為申請時，應出具相關證明文件 ( 如父母雙方之協議書或法院判決書或戶口名簿等載有監護人資料 ) 免附他方之授權書或委任書或同意書，惟經協議，由雙方共同行使或負擔時，仍應由法定代理人（父母）2人共同簽章代為申請。<br><br>② 因離婚而約定子女由一方監護，倘任監護之一方死亡者，由他方代為申請時，應出具相關證明文件，如父母雙方之協議書或法院判決書或戶口名簿等及任監護之一方之死亡診斷證明書或載有死亡日期之戶口名簿影本等，簽章代為申請，免附授權書。<br><br>③父母均不能行使或死亡時，依民法第1094條規定順位之法定監護人或法院依聲請選定之監護人代為申請時，應出具相關證明文件，如司法機關之裁定書暨其確定證明書，簽章代為申請，免附授權書。</span><br><br><span class='text-xs text-slate-600 block mt-1.5 leading-relaxed'>&#42;依家事事件法第169條第1項規定：「監護宣告之裁定，於裁定送達或當庭告知法院選定之監護人時發生效力」，故監護人檢附民事裁定書即可查調，得不必附確定證明書。</span>"]
     };
 
     // 發證作業沿用全功能櫃台共用介面、樣式與清單功能。
@@ -2806,7 +2812,34 @@ withholding_setup: {
     let currentSearchMatches = [];
     let activeSearchIndex = -1;
 
+    // 離開第二頁時完整重設搜尋狀態，返回第二頁不保留前次搜尋紀錄。
+    function resetSecondPageSearch() {
+      const searchInput = document.getElementById('searchInput');
+      const clearBtn = document.getElementById('clearSearchBtn');
+      const dropdown = document.getElementById('searchDropdown');
+      const resultsList = document.getElementById('searchResults');
+      const searchStatus = document.getElementById('searchStatus');
+
+      if (searchInput) {
+        searchInput.value = '';
+        searchInput.style.height = '52px';
+        searchInput.setAttribute('aria-expanded', 'false');
+        searchInput.removeAttribute('aria-activedescendant');
+      }
+      if (clearBtn) clearBtn.classList.add('hidden');
+      if (dropdown) dropdown.classList.add('hidden');
+      if (resultsList) resultsList.innerHTML = '';
+      if (searchStatus) searchStatus.textContent = '';
+
+      currentSearchMatches = [];
+      activeSearchIndex = -1;
+    }
+
     function displayStep(stepNum) {
+      if (currentStep === 2 && stepNum !== 2) {
+        resetSecondPageSearch();
+      }
+
       const s1 = document.getElementById('step-1');
       const s2 = document.getElementById('step-2');
       const s3 = document.getElementById('step-3');
@@ -3046,7 +3079,7 @@ withholding_setup: {
     }
 
     // 第三頁標題下方顯示各服務的「跨轄區／跨區局」標籤。
-    // 「其他服務項目」不顯示區局／轄區，因此不在此設定標籤。
+    // 「其他服務項目」中，查調即時通知及限制他人代理本人查調所得、財產資料均適用跨區局標籤。
     const itemScopeLabels = {
       tax_history: "跨區局",
       tax_arrears: "跨區局",
@@ -3069,7 +3102,9 @@ withholding_setup: {
       issuance_item7: "跨區局",
       issuance_item8: "跨區局",
       issuance_item9: "跨區局",
-      issuance_item10: "跨區局"
+      issuance_item10: "跨區局",
+      instant_notify: "跨區局",
+      other_proxy_restriction: "跨區局"
     };
 
     function updateSelectedItemScope(itemKey) {
@@ -3077,20 +3112,31 @@ withholding_setup: {
       if (!scopeContainer) return;
 
       const taxTypeSelect = document.getElementById("taxTypeSelect");
-      const isBusinessTaxScope = itemKey === "tax_history"
-          && taxTypeSelect
-          && taxTypeSelect.value === "business_tax";
-      const scopeText = isBusinessTaxScope ? "跨轄區" : (itemScopeLabels[itemKey] || "");
-      if (!scopeText) {
+      let scopeTexts = [];
+
+      if (itemKey === "tax_history") {
+        // 尚未選擇業別時，先同時顯示兩種可能的辦理範圍；選擇後再依業別顯示單一標籤。
+        if (!taxTypeSelect || !taxTypeSelect.value) {
+          scopeTexts = ["跨區局", "跨轄區"];
+        } else {
+          const isCrossJurisdictionTaxScope = ["small_business_sales_tax", "business_tax"].includes(taxTypeSelect.value);
+          scopeTexts = [isCrossJurisdictionTaxScope ? "跨轄區" : "跨區局"];
+        }
+      } else if (itemScopeLabels[itemKey]) {
+        scopeTexts = [itemScopeLabels[itemKey]];
+      }
+
+      if (!scopeTexts.length) {
         scopeContainer.innerHTML = "";
         return;
       }
 
-      const isCrossJurisdiction = scopeText === "跨轄區";
-      const bgClass = isCrossJurisdiction ? "bg-red-100" : "bg-orange-100";
-      const textClass = isCrossJurisdiction ? "text-red-800" : "text-orange-800";
-
-      scopeContainer.innerHTML = `<span class="${bgClass} ${textClass} text-lg md:text-xl px-3 py-1.5 rounded font-bold inline-block text-right">${scopeText}</span>`;
+      scopeContainer.innerHTML = scopeTexts.map(scopeText => {
+        const isCrossJurisdiction = scopeText === "跨轄區";
+        const bgClass = isCrossJurisdiction ? "bg-red-100" : "bg-orange-100";
+        const textClass = isCrossJurisdiction ? "text-red-800" : "text-orange-800";
+        return `<span class="${bgClass} ${textClass} text-lg md:text-xl px-3 py-1.5 rounded font-bold inline-block text-right">${scopeText}</span>`;
+      }).join("");
     }
 
     function updateStep3BackLayout() {
@@ -3139,7 +3185,6 @@ withholding_setup: {
       const restoredState = options.restoredState || null;
 
       document.getElementById('selectedItemTitle').textContent = data.title;
-      updateSelectedItemScope(itemKey);
       scheduleStep3BackLayout();
 
       const identitySelect = document.getElementById("identitySelect");
@@ -3166,6 +3211,8 @@ withholding_setup: {
           taxTypeSelect.value = "";
       }
 
+      // 先設定好下拉選單值，再更新標籤，避免沿用前一次選取留下的標籤。
+      updateSelectedItemScope(itemKey);
       populateIdentitySelect(activeIdentityOptions, (restoredState && restoredState.identityValue) || targetIdentity || "");
 
 const identityLabel = document.getElementById("identitySelectLabel");
@@ -3663,7 +3710,9 @@ function generateFormattedText() {
         // 各稅核定資料的跨區標籤依所選業別決定，並移至「業別」文字末端。
         const isTaxHistoryItem = currentSelectedItemKey === "tax_history";
         const taxTypeScopeText = isTaxHistoryItem
-            ? (taxTypeSelect && taxTypeSelect.value === "business_tax" ? "跨轄區" : (itemScopeLabels.tax_history || ""))
+            ? (taxTypeSelect && ["small_business_sales_tax", "business_tax"].includes(taxTypeSelect.value)
+                ? "跨轄區"
+                : (itemScopeLabels.tax_history || ""))
             : "";
         const itemTitleWithScope = (!isTaxHistoryItem && scopeText)
             ? `${numberedItemTitle}（${scopeText}）`
