@@ -3660,12 +3660,22 @@ function generateFormattedText() {
         const itemNumber = visibleItemNumbers[currentSelectedItemKey];
         const numberedItemTitle = itemNumber ? `${itemNumber}. ${itemData.title}` : itemData.title;
         const scopeText = itemScopeLabels[currentSelectedItemKey] || "";
-        const itemTitleWithScope = scopeText ? `${numberedItemTitle}（${scopeText}）` : numberedItemTitle;
+        // 各稅核定資料的跨區標籤依所選業別決定，並移至「業別」文字末端。
+        const isTaxHistoryItem = currentSelectedItemKey === "tax_history";
+        const taxTypeScopeText = isTaxHistoryItem
+            ? (taxTypeSelect && taxTypeSelect.value === "business_tax" ? "跨轄區" : (itemScopeLabels.tax_history || ""))
+            : "";
+        const itemTitleWithScope = (!isTaxHistoryItem && scopeText)
+            ? `${numberedItemTitle}（${scopeText}）`
+            : numberedItemTitle;
 
         text += "• 查詢項目：" + itemTitleWithScope + "\n";
 
-        if (currentSelectedItemKey === "tax_history" && selectedTaxTypeText) {
-            text += "• 業別：" + selectedTaxTypeText + "\n";
+        if (isTaxHistoryItem && selectedTaxTypeText) {
+            const taxTypeTextWithScope = taxTypeScopeText
+                ? `${selectedTaxTypeText}（${taxTypeScopeText}）`
+                : selectedTaxTypeText;
+            text += "• 業別：" + taxTypeTextWithScope + "\n";
         }
         
         if (isWithholding) {
