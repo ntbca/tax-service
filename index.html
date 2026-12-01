@@ -1824,7 +1824,7 @@ function getStdIdText() {
                 formattedDetail = parts[0] + `<br><span class='text-red-600 block mt-2 leading-relaxed'>※註：${parts.slice(1).join("※註：")}</span>`;
             } else if (detail.includes("\n*") || detail.includes("*")) {
                 const parts = detail.split("*");
-                formattedDetail = parts[0] + `<br><span class='text-xs text-slate-600 block mt-2 leading-relaxed'>* ${parts.slice(1).join("*")}</span>`;
+                formattedDetail = parts[0] + `<br><span class='text-xs text-slate-600'>* ${parts.slice(1).join("*")}</span>`;
             }
             return `${prefix}${formattedDetail}`;
         }).join("<br>");
@@ -3508,7 +3508,7 @@ let docs = [];
             formattedText = parts[0] + `<br><span class='text-red-600 block mt-2 leading-relaxed'>※註：${parts.slice(1).join("※註：")}</span>`;
         } else if (doc.includes("\n*") || doc.includes("*")) {
             let parts = doc.split("*");
-            formattedText = parts[0] + `<br><span class='text-xs text-slate-600 block mt-2 leading-relaxed'>* ${parts.slice(1).join("*")}</span>`;
+            formattedText = parts[0] + `<br><span class='text-xs text-slate-600'>* ${parts.slice(1).join("*")}</span>`;
         }
 
         // 僅將書表清單可見文字中的半形斜線轉為全形，保留 HTML 標籤與屬性不變。
