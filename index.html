@@ -666,6 +666,57 @@ a {
   font-weight: 600;
 }
 
+/* 第二頁：項目名稱統一粗體，系統代號維持一般字重 */
+.service-item-name {
+  font-weight: 700;
+}
+.service-item-code {
+  margin-left: 0.35em;
+  color: #64748b;
+  font-size: 0.76em;
+  font-weight: 400;
+  line-height: 1.35;
+  white-space: normal;
+  vertical-align: baseline;
+}
+
+/* 第二頁用途提示：淡黃色底，顯示在滑鼠游標下方，字體約 10.5pt */
+.service-purpose-tooltip {
+  position: fixed;
+  z-index: 10000;
+  display: block;
+  max-width: min(380px, calc(100vw - 24px));
+  padding: 10px 13px;
+  color: #3f3a22;
+  background: #fff8d9;
+  border: 1px solid #e7d58b;
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(80, 65, 20, 0.18);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.65;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 100ms ease;
+}
+.service-purpose-tooltip.is-visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* 第三頁標題中的系統代號不加粗；列印與複製使用原始資料標題，不會帶出代號 */
+.selected-item-code {
+  display: inline-block;
+  margin-left: 0.4em;
+  color: #475569;
+  font-size: 0.76em;
+  font-weight: 400;
+  vertical-align: baseline;
+}
+
 @media (max-width: 1099px) {
   /* 手機直式：查詢 → 申辦 → 核發 → 其他作業。
      中間欄 wrapper 只在窄畫面拆開呈現，避免「其他作業」插到核發之前。 */
@@ -1069,7 +1120,7 @@ select {
 
           <div class="p-4 flex-1 overflow-y-auto space-y-1 custom-scrollbar">
             <!-- 查詢作業原第 1、2 項：已恢復顯示 -->
-            <button type="button" onclick="selectItem('tax_history')" class="service-item-button block p-3 hover:bg-blue-50 text-slate-700 hover:text-blue-700 rounded transition-colors text-min-14 font-medium flex items-center justify-between gap-2">
+            <button type="button" onclick="selectItem('tax_history')" class="service-item-button block p-3 hover:bg-blue-50 text-slate-700 hover:text-blue-700 rounded transition-colors text-min-14 font-medium flex items-center justify-between gap-2" data-service-key="tax_history">
               <span class="flex-1">1. 各稅核定資料</span>
               <span class="flex items-center gap-2 flex-shrink-0">
                 <span class="text-xs bg-orange-100 text-orange-800 px-2 py-0.5 rounded font-bold">跨區局</span>
@@ -1077,7 +1128,7 @@ select {
                 <span class="text-slate-400 font-bold">❯</span>
               </span>
             </button>
-            <button type="button" onclick="selectItem('tax_arrears')" class="service-item-button block p-3 hover:bg-blue-50 text-slate-700 hover:text-blue-700 rounded transition-colors text-min-14 font-medium flex items-center justify-between gap-2">
+            <button type="button" onclick="selectItem('tax_arrears')" class="service-item-button block p-3 hover:bg-blue-50 text-slate-700 hover:text-blue-700 rounded transition-colors text-min-14 font-medium flex items-center justify-between gap-2" data-service-key="tax_arrears">
               <span class="flex-1">2. 納稅欠稅及退稅資料查詢</span>
               <span class="flex items-center gap-2 flex-shrink-0">
                 <span class="text-xs bg-orange-100 text-orange-800 px-2 py-0.5 rounded font-bold">跨區局</span>
@@ -1086,35 +1137,35 @@ select {
             </button>
             <!-- 查詢作業原第 1、2 項結束 -->
 
-            <button type="button" onclick="selectItem('income_list')" class="service-item-button block p-3 hover:bg-blue-50 text-slate-700 hover:text-blue-700 rounded transition-colors text-min-14 font-medium flex items-center justify-between gap-2">
+            <button type="button" onclick="selectItem('income_list')" class="service-item-button block p-3 hover:bg-blue-50 text-slate-700 hover:text-blue-700 rounded transition-colors text-min-14 font-medium flex items-center justify-between gap-2" data-service-key="income_list">
               <span class="flex-1">3. 個人綜合所得稅各類所得資料清單查詢</span>
               <span class="flex items-center gap-2 flex-shrink-0">
                 <span class="text-xs bg-orange-100 text-orange-800 px-2 py-0.5 rounded font-bold">跨區局</span>
                 <span class="text-slate-400 font-bold">❯</span>
               </span>
             </button>
-            <button type="button" onclick="selectItem('property_list')" class="service-item-button block p-3 hover:bg-blue-50 text-slate-700 hover:text-blue-700 rounded transition-colors text-min-14 font-medium flex items-center justify-between gap-2">
+            <button type="button" onclick="selectItem('property_list')" class="service-item-button block p-3 hover:bg-blue-50 text-slate-700 hover:text-blue-700 rounded transition-colors text-min-14 font-medium flex items-center justify-between gap-2" data-service-key="property_list">
               <span class="flex-1">4. 個人財產歸戶資料查詢</span>
               <span class="flex items-center gap-2 flex-shrink-0">
                 <span class="text-xs bg-orange-100 text-orange-800 px-2 py-0.5 rounded font-bold">跨區局</span>
                 <span class="text-slate-400 font-bold">❯</span>
               </span>
             </button>
-            <button type="button" onclick="selectItem('deceased_data')" class="service-item-button block p-3 hover:bg-blue-50 text-slate-700 hover:text-blue-700 rounded transition-colors text-min-14 font-medium flex items-center justify-between gap-2">
+            <button type="button" onclick="selectItem('deceased_data')" class="service-item-button block p-3 hover:bg-blue-50 text-slate-700 hover:text-blue-700 rounded transition-colors text-min-14 font-medium flex items-center justify-between gap-2" data-service-key="deceased_data">
               <span class="flex-1">5. 被繼承人財產、所得及贈與資料查詢</span>
               <span class="flex items-center gap-2 flex-shrink-0">
                 <span class="text-xs bg-orange-100 text-orange-800 px-2 py-0.5 rounded font-bold">跨區局</span>
                 <span class="text-slate-400 font-bold">❯</span>
               </span>
             </button>
-            <button type="button" onclick="selectItem('creditor_data')" class="service-item-button block p-3 hover:bg-blue-50 text-slate-700 hover:text-blue-700 rounded transition-colors text-min-14 font-medium flex items-center justify-between gap-2">
+            <button type="button" onclick="selectItem('creditor_data')" class="service-item-button block p-3 hover:bg-blue-50 text-slate-700 hover:text-blue-700 rounded transition-colors text-min-14 font-medium flex items-center justify-between gap-2" data-service-key="creditor_data">
               <span class="flex-1">6. 債權人查調債務人課稅資料查詢</span>
               <span class="flex items-center gap-2 flex-shrink-0">
                 <span class="text-xs bg-orange-100 text-orange-800 px-2 py-0.5 rounded font-bold">跨區局</span>
                 <span class="text-slate-400 font-bold">❯</span>
               </span>
             </button>
-            <button type="button" onclick="selectItem('tax_status')" class="service-item-button block p-3 hover:bg-blue-50 text-slate-700 hover:text-blue-700 rounded transition-colors text-min-14 font-medium flex items-center justify-between gap-2">
+            <button type="button" onclick="selectItem('tax_status')" class="service-item-button block p-3 hover:bg-blue-50 text-slate-700 hover:text-blue-700 rounded transition-colors text-min-14 font-medium flex items-center justify-between gap-2" data-service-key="tax_status">
               <span class="flex-1">7. 綜合所得稅稅籍查詢</span>
               <span class="flex items-center gap-2 flex-shrink-0">
                 <span class="text-xs bg-orange-100 text-orange-800 px-2 py-0.5 rounded font-bold">跨區局</span>
@@ -1122,14 +1173,14 @@ select {
               </span>
             </button>
             <!-- 查詢作業原第 8～10 項：已恢復顯示 -->
-            <button type="button" onclick="selectItem('business_reg')" class="service-item-button block p-3 hover:bg-blue-50 text-slate-700 hover:text-blue-700 rounded transition-colors text-min-14 font-medium flex items-center justify-between gap-2">
+            <button type="button" onclick="selectItem('business_reg')" class="service-item-button block p-3 hover:bg-blue-50 text-slate-700 hover:text-blue-700 rounded transition-colors text-min-14 font-medium flex items-center justify-between gap-2" data-service-key="business_reg">
               <span class="flex-1">8. 營業人暨扣繳單位稅籍查詢</span>
               <span class="flex items-center gap-2 flex-shrink-0">
                 <span class="text-xs bg-orange-100 text-orange-800 px-2 py-0.5 rounded font-bold">跨區局</span>
                 <span class="text-slate-400 font-bold">❯</span>
               </span>
             </button>
-            <button type="button" onclick="selectItem('gift_tax')" class="service-item-button block p-3 hover:bg-blue-50 text-slate-700 hover:text-blue-700 rounded transition-colors text-min-14 font-medium flex items-center justify-between gap-2">
+            <button type="button" onclick="selectItem('gift_tax')" class="service-item-button block p-3 hover:bg-blue-50 text-slate-700 hover:text-blue-700 rounded transition-colors text-min-14 font-medium flex items-center justify-between gap-2" data-service-key="gift_tax">
               <span class="flex-1">9. 全國贈與資料查詢</span>
               <span class="flex items-center gap-2 flex-shrink-0">
                 <span class="text-xs bg-orange-100 text-orange-800 px-2 py-0.5 rounded font-bold">跨區局</span>
@@ -1149,7 +1200,7 @@ select {
           </div>
 
           <div class="p-4 flex-1 space-y-1 overflow-y-auto custom-scrollbar">
-            <button type="button" onclick="selectItem('estate_tax_extension')" class="service-item-button block p-3 hover:bg-purple-50 text-slate-700 hover:text-purple-900 rounded transition-colors text-min-14 font-semibold flex items-center justify-between gap-2">
+            <button type="button" onclick="selectItem('estate_tax_extension')" class="service-item-button block p-3 hover:bg-purple-50 text-slate-700 hover:text-purple-900 rounded transition-colors text-min-14 font-semibold flex items-center justify-between gap-2" data-service-key="estate_tax_extension">
               <span class="flex-1">1. 遺產稅延期申報</span>
               <span class="flex items-center gap-2 flex-shrink-0">
                 <span class="text-xs bg-orange-100 text-orange-800 px-2 py-0.5 rounded font-bold">跨區局</span>
@@ -1157,7 +1208,7 @@ select {
               </span>
             </button>
             <!-- 申辦作業原第 2 項：已恢復顯示 -->
-            <button type="button" onclick="selectItem('gift_tax_extension')" class="service-item-button block p-3 hover:bg-purple-50 text-slate-700 hover:text-purple-900 rounded transition-colors text-min-14 font-semibold flex items-center justify-between gap-2">
+            <button type="button" onclick="selectItem('gift_tax_extension')" class="service-item-button block p-3 hover:bg-purple-50 text-slate-700 hover:text-purple-900 rounded transition-colors text-min-14 font-semibold flex items-center justify-between gap-2" data-service-key="gift_tax_extension">
               <span class="flex-1">2. 贈與稅延期申報</span>
               <span class="flex items-center gap-2 flex-shrink-0">
                 <span class="text-xs bg-orange-100 text-orange-800 px-2 py-0.5 rounded font-bold">跨區局</span>
@@ -1166,7 +1217,7 @@ select {
             </button>
             <!-- 申辦作業原第 2 項結束 -->
 
-            <button type="button" onclick="selectItem('withholding_setup')" class="service-item-button block p-3 hover:bg-purple-50 text-slate-700 hover:text-purple-900 rounded transition-colors text-min-14 font-semibold flex items-center justify-between gap-2">
+            <button type="button" onclick="selectItem('withholding_setup')" class="service-item-button block p-3 hover:bg-purple-50 text-slate-700 hover:text-purple-900 rounded transition-colors text-min-14 font-semibold flex items-center justify-between gap-2" data-service-key="withholding_setup">
               <span class="flex-1">3. 扣繳單位設立、變更登記（統一編號編配）</span>
               <span class="flex items-center gap-2 flex-shrink-0">
                 <span class="text-xs bg-red-100 text-red-800 px-2 py-0.5 rounded font-bold">跨轄區</span>
@@ -1184,14 +1235,14 @@ select {
              其他服務項目
           </div>
           <div class="p-4 space-y-1">
-            <button type="button" onclick="selectItem('instant_notify')" class="service-item-button block p-3 hover:bg-other-50 text-slate-700 hover:text-other-700 rounded transition-colors text-min-14 font-semibold flex items-center justify-between gap-2">
+            <button type="button" onclick="selectItem('instant_notify')" class="service-item-button block p-3 hover:bg-other-50 text-slate-700 hover:text-other-700 rounded transition-colors text-min-14 font-semibold flex items-center justify-between gap-2" data-service-key="instant_notify">
               <span class="flex-1">1. 查調即時通知</span>
               <span class="flex items-center gap-2 flex-shrink-0">
                 <span class="text-xs bg-orange-100 text-orange-800 px-2 py-0.5 rounded font-bold">跨區局</span>
                 <span class="text-slate-400 font-bold">❯</span>
               </span>
             </button>
-            <button type="button" onclick="selectItem('other_proxy_restriction')" class="service-item-button block p-3 hover:bg-other-50 text-slate-700 hover:text-other-700 rounded transition-colors text-min-14 font-semibold flex items-center justify-between gap-2">
+            <button type="button" onclick="selectItem('other_proxy_restriction')" class="service-item-button block p-3 hover:bg-other-50 text-slate-700 hover:text-other-700 rounded transition-colors text-min-14 font-semibold flex items-center justify-between gap-2" data-service-key="other_proxy_restriction">
               <span class="flex-1">2. 限制他人代理本人查調所得、財產資料</span>
               <span class="flex items-center gap-2 flex-shrink-0">
                 <span class="text-xs bg-orange-100 text-orange-800 px-2 py-0.5 rounded font-bold">跨區局</span>
@@ -1211,14 +1262,14 @@ select {
 
           <div class="p-4 flex-1 space-y-1 overflow-y-auto custom-scrollbar">
             <!-- 核發書證原第 1、2 項：已恢復顯示 -->
-            <button type="button" onclick="selectItem('issuance_item1')" class="service-item-button block p-3 hover:bg-teal-50 text-slate-700 hover:text-teal-700 rounded transition-colors text-min-14 font-medium flex items-center justify-between gap-2">
+            <button type="button" onclick="selectItem('issuance_item1')" class="service-item-button block p-3 hover:bg-teal-50 text-slate-700 hover:text-teal-700 rounded transition-colors text-min-14 font-medium flex items-center justify-between gap-2" data-service-key="issuance_item1">
               <span class="flex-1">1. 各項稅款補發稅單</span>
               <span class="flex items-center gap-2 flex-shrink-0">
                 <span class="text-xs bg-orange-100 text-orange-800 px-2 py-0.5 rounded font-bold">跨區局</span>
                 <span class="text-slate-400 font-bold">❯</span>
               </span>
             </button>
-            <button type="button" onclick="selectItem('issuance_item2')" class="service-item-button block p-3 hover:bg-teal-50 text-slate-700 hover:text-teal-700 rounded transition-colors text-min-14 font-medium flex items-center justify-between gap-2">
+            <button type="button" onclick="selectItem('issuance_item2')" class="service-item-button block p-3 hover:bg-teal-50 text-slate-700 hover:text-teal-700 rounded transition-colors text-min-14 font-medium flex items-center justify-between gap-2" data-service-key="issuance_item2">
               <span class="flex-1">2. 補發遺產稅不動產公同共有同意移轉證明書</span>
               <span class="flex items-center gap-2 flex-shrink-0">
                 <span class="text-xs bg-orange-100 text-orange-800 px-2 py-0.5 rounded font-bold">跨區局</span>
@@ -1227,56 +1278,56 @@ select {
             </button>
             <!-- 核發書證原第 1、2 項結束 -->
 
-            <button type="button" onclick="selectItem('issuance_item3')" class="service-item-button block p-3 hover:bg-teal-50 text-slate-700 hover:text-teal-700 rounded transition-colors text-min-14 font-medium flex items-center justify-between gap-2">
+            <button type="button" onclick="selectItem('issuance_item3')" class="service-item-button block p-3 hover:bg-teal-50 text-slate-700 hover:text-teal-700 rounded transition-colors text-min-14 font-medium flex items-center justify-between gap-2" data-service-key="issuance_item3">
               <span class="flex-1">3. 儲蓄免扣稅納稅證明</span>
               <span class="flex items-center gap-2 flex-shrink-0">
                 <span class="text-xs bg-orange-100 text-orange-800 px-2 py-0.5 rounded font-bold">跨區局</span>
                 <span class="text-slate-400 font-bold">❯</span>
               </span>
             </button>
-            <button type="button" onclick="selectItem('issuance_item4')" class="service-item-button block p-3 hover:bg-teal-50 text-slate-700 hover:text-teal-700 rounded transition-colors text-min-14 font-medium flex items-center justify-between gap-2">
+            <button type="button" onclick="selectItem('issuance_item4')" class="service-item-button block p-3 hover:bg-teal-50 text-slate-700 hover:text-teal-700 rounded transition-colors text-min-14 font-medium flex items-center justify-between gap-2" data-service-key="issuance_item4">
               <span class="flex-1">4. 中 (英) 文綜合所得稅納稅證明書</span>
               <span class="flex items-center gap-2 flex-shrink-0">
                 <span class="text-xs bg-orange-100 text-orange-800 px-2 py-0.5 rounded font-bold">跨區局</span>
                 <span class="text-slate-400 font-bold">❯</span>
               </span>
             </button>
-            <button type="button" onclick="selectItem('issuance_item5')" class="service-item-button block p-3 hover:bg-teal-50 text-slate-700 hover:text-teal-700 rounded transition-colors text-min-14 font-medium flex items-center justify-between gap-2">
+            <button type="button" onclick="selectItem('issuance_item5')" class="service-item-button block p-3 hover:bg-teal-50 text-slate-700 hover:text-teal-700 rounded transition-colors text-min-14 font-medium flex items-center justify-between gap-2" data-service-key="issuance_item5">
               <span class="flex-1">5. 核發違章欠稅查復表</span>
               <span class="flex items-center gap-2 flex-shrink-0">
                 <span class="text-xs bg-orange-100 text-orange-800 px-2 py-0.5 rounded font-bold">跨區局</span>
                 <span class="text-slate-400 font-bold">❯</span>
               </span>
             </button>
-            <button type="button" onclick="selectItem('issuance_item6')" class="service-item-button block p-3 hover:bg-teal-50 text-slate-700 hover:text-teal-700 rounded transition-colors text-min-14 font-medium flex items-center justify-between gap-2">
+            <button type="button" onclick="selectItem('issuance_item6')" class="service-item-button block p-3 hover:bg-teal-50 text-slate-700 hover:text-teal-700 rounded transition-colors text-min-14 font-medium flex items-center justify-between gap-2" data-service-key="issuance_item6">
               <span class="flex-1">6. 核發扣繳稅繳納證明</span>
               <span class="flex items-center gap-2 flex-shrink-0">
                 <span class="text-xs bg-orange-100 text-orange-800 px-2 py-0.5 rounded font-bold">跨區局</span>
                 <span class="text-slate-400 font-bold">❯</span>
               </span>
             </button>
-            <button type="button" onclick="selectItem('issuance_item7')" class="service-item-button block p-3 hover:bg-teal-50 text-slate-700 hover:text-teal-700 rounded transition-colors text-min-14 font-medium flex items-center justify-between gap-2">
+            <button type="button" onclick="selectItem('issuance_item7')" class="service-item-button block p-3 hover:bg-teal-50 text-slate-700 hover:text-teal-700 rounded transition-colors text-min-14 font-medium flex items-center justify-between gap-2" data-service-key="issuance_item7">
               <span class="flex-1">7. 補發遺產稅證明書</span>
               <span class="flex items-center gap-2 flex-shrink-0">
                 <span class="text-xs bg-orange-100 text-orange-800 px-2 py-0.5 rounded font-bold">跨區局</span>
                 <span class="text-slate-400 font-bold">❯</span>
               </span>
             </button>
-            <button type="button" onclick="selectItem('issuance_item8')" class="service-item-button block p-3 hover:bg-teal-50 text-slate-700 hover:text-teal-700 rounded transition-colors text-min-14 font-medium flex items-center justify-between gap-2">
+            <button type="button" onclick="selectItem('issuance_item8')" class="service-item-button block p-3 hover:bg-teal-50 text-slate-700 hover:text-teal-700 rounded transition-colors text-min-14 font-medium flex items-center justify-between gap-2" data-service-key="issuance_item8">
               <span class="flex-1">8. 補發贈與稅證明書</span>
               <span class="flex items-center gap-2 flex-shrink-0">
                 <span class="text-xs bg-orange-100 text-orange-800 px-2 py-0.5 rounded font-bold">跨區局</span>
                 <span class="text-slate-400 font-bold">❯</span>
               </span>
             </button>
-            <button type="button" onclick="selectItem('issuance_item9')" class="service-item-button block p-3 hover:bg-teal-50 text-slate-700 hover:text-teal-700 rounded transition-colors text-min-14 font-medium flex items-center justify-between gap-2">
+            <button type="button" onclick="selectItem('issuance_item9')" class="service-item-button block p-3 hover:bg-teal-50 text-slate-700 hover:text-teal-700 rounded transition-colors text-min-14 font-medium flex items-center justify-between gap-2" data-service-key="issuance_item9">
               <span class="flex-1">9. 核發繳稅證明</span>
               <span class="flex items-center gap-2 flex-shrink-0">
                 <span class="text-xs bg-orange-100 text-orange-800 px-2 py-0.5 rounded font-bold">跨區局</span>
                 <span class="text-slate-400 font-bold">❯</span>
               </span>
             </button>
-            <button type="button" onclick="selectItem('issuance_item10')" class="service-item-button block p-3 hover:bg-teal-50 text-slate-700 hover:text-teal-700 rounded transition-colors text-min-14 font-medium flex items-center justify-between gap-2">
+            <button type="button" onclick="selectItem('issuance_item10')" class="service-item-button block p-3 hover:bg-teal-50 text-slate-700 hover:text-teal-700 rounded transition-colors text-min-14 font-medium flex items-center justify-between gap-2" data-service-key="issuance_item10">
               <span class="flex-1">10. 核發中、英文個人房屋土地交易所所得稅繳納證明書</span>
               <span class="flex items-center gap-2 flex-shrink-0">
                 <span class="text-xs bg-orange-100 text-orange-800 px-2 py-0.5 rounded font-bold">跨區局</span>
@@ -3245,6 +3296,124 @@ withholding_setup: {
       other_proxy_restriction: "跨區局"
     };
 
+
+    // 第二頁各項系統代號及用途：依使用者提供的 ODT 表格逐項整理。
+    // ODT 未填用途的項目維持空白，不顯示浮動提示窗。
+    const serviceItemMeta = {
+      tax_history: { code: "JFR#312-319", purpose: "納稅義務人瞭解各稅核定情形" },
+      tax_arrears: { code: "JFR#321、#322、#323", purpose: "便利納稅義務人瞭解本身繳稅情形、或欠稅金額、或退稅兌領情形資料" },
+      income_list: { code: "JFR#331，同時查調所得財產#3C0", purpose: "申請社會救助、銀行貸款及投資理財規劃等用途。" },
+      property_list: { code: "JFR#340，同時查調所得財產#3C0", purpose: "申請社會救助、銀行貸款及投資理財規劃等用途。" },
+      deceased_data: { code: "JFR#350；受理查詢金融遺產建檔JFR701W", purpose: "申報被繼承人遺產稅案件之用途" },
+      creditor_data: { code: "JFR#360-JFR325收據維護", purpose: "協助債權確定之債權人，取得債務人財產及所得課稅資料，以利其強制執行" },
+      tax_status: { code: "JFR#390", purpose: "瞭解以前年度綜合所得稅設籍及扶養親屬之情形" },
+      business_reg: { code: "JFR#3A0", purpose: "" },
+      gift_tax: { code: "JFR#3B0", purpose: "" },
+      estate_tax_extension: { code: "JFR#230", purpose: "無法於規定期限申報遺產稅，為避免因逾期申報受罰" },
+      gift_tax_extension: { code: "JFR#240", purpose: "無法於規定期限申報贈與稅，為避免逾期申報受罰" },
+      withholding_setup: { code: "JFR#260", purpose: "提供非營利事業單位開立銀行帳戶及辦理所得稅扣繳申報" },
+      issuance_item1: { code: "JFR#411", purpose: "申請補發稅單繳清稅款之用" },
+      issuance_item2: { code: "JFR#420", purpose: "提供辦理不動產公同共有繼承登記之用" },
+      issuance_item3: { code: "JFR#430", purpose: "供納稅義務人在金融機構存款利息及儲蓄性質信託資金收益於27萬元限額內免扣繳登記之用" },
+      issuance_item4: { code: "JFR#441、#442", purpose: "提供納稅義務人辦理銀行貸款、申請信用卡、境外抵稅或移民之用" },
+      issuance_item5: { code: "JFR#460", purpose: "提供營利事業辦理工程招標、遷移地址、減資、註銷及供個人投資、理財之用" },
+      issuance_item6: { code: "JFR#470", purpose: "提供扣繳義務人做為年度申報各類所得扣繳憑單扣繳稅款報繳證明之用" },
+      issuance_item7: { code: "JFR#481", purpose: "申請用途依申請人申請需要而定，惟不可做為繼承人身分及遺產產權證明之用" },
+      issuance_item8: { code: "JFR#491", purpose: "提供贈與稅證明書正本遺失申請補發及辦理財產產權移轉登記之用" },
+      issuance_item9: { code: "JFR#4A0", purpose: "提供納稅義務人做繳稅證明之用" },
+      issuance_item10: { code: "JFR#443、#444", purpose: "提供納稅義務人做繳稅證明之用" },
+      instant_notify: { code: "JFR443W", purpose: "提供納稅義務人，當所得、財產等資料有被查調時，立即主動發出通知" },
+      other_proxy_restriction: { code: "JFR442W", purpose: "" }
+    };
+
+    function setupServiceItemMetadata() {
+      // 在既有項目名稱後顯示代號；名稱粗體，代號一般字重。
+      document.querySelectorAll(".service-item-button[data-service-key]").forEach(button => {
+        const itemKey = button.dataset.serviceKey;
+        const metadata = serviceItemMeta[itemKey];
+        const label = button.querySelector(":scope > span.flex-1");
+        if (!metadata || !label) return;
+
+        if (!label.querySelector(".service-item-name")) {
+          const originalName = label.textContent.trim();
+          const nameSpan = document.createElement("span");
+          nameSpan.className = "service-item-name";
+          nameSpan.textContent = originalName;
+          label.replaceChildren(nameSpan);
+
+          if (metadata.code) {
+            const codeSpan = document.createElement("span");
+            codeSpan.className = "service-item-code";
+            codeSpan.textContent = metadata.code;
+            label.append(document.createTextNode(" "), codeSpan);
+          }
+        }
+
+        if (metadata.purpose) {
+          button.setAttribute("aria-description", `用途：${metadata.purpose}`);
+        }
+      });
+
+      const tooltip = document.createElement("div");
+      tooltip.id = "servicePurposeTooltip";
+      tooltip.className = "service-purpose-tooltip";
+      tooltip.setAttribute("role", "tooltip");
+      document.body.appendChild(tooltip);
+
+      let activeButton = null;
+      const hideTooltip = () => {
+        tooltip.classList.remove("is-visible");
+        if (activeButton) activeButton.removeAttribute("aria-describedby");
+        activeButton = null;
+      };
+      const positionTooltip = (x, y) => {
+        tooltip.style.left = "0px";
+        tooltip.style.top = "0px";
+        const rect = tooltip.getBoundingClientRect();
+        const margin = 12;
+        const offset = 22;
+        let left = x + offset;
+        if (left + rect.width > window.innerWidth - margin) left = x - rect.width - offset;
+        left = Math.max(margin, Math.min(left, window.innerWidth - rect.width - margin));
+        let top = y + offset;
+        if (top + rect.height > window.innerHeight - margin) top = y - rect.height - offset;
+        top = Math.max(margin, Math.min(top, window.innerHeight - rect.height - margin));
+        tooltip.style.left = `${left}px`;
+        tooltip.style.top = `${top}px`;
+      };
+      const showTooltip = (button, x, y) => {
+        const metadata = serviceItemMeta[button.dataset.serviceKey];
+        if (!metadata || !metadata.purpose) {
+          hideTooltip();
+          return;
+        }
+        activeButton = button;
+        tooltip.textContent = metadata.purpose;
+        button.setAttribute("aria-describedby", tooltip.id);
+        tooltip.classList.add("is-visible");
+        positionTooltip(x, y);
+      };
+
+      document.querySelectorAll(".service-item-button[data-service-key]").forEach(button => {
+        button.addEventListener("pointerenter", event => {
+          if (event.pointerType === "touch") return;
+          showTooltip(button, event.clientX, event.clientY);
+        });
+        button.addEventListener("pointermove", event => {
+          if (activeButton === button && event.pointerType !== "touch") {
+            positionTooltip(event.clientX, event.clientY);
+          }
+        });
+        button.addEventListener("pointerleave", hideTooltip);
+        button.addEventListener("focus", () => {
+          const rect = button.getBoundingClientRect();
+          showTooltip(button, rect.left + Math.min(rect.width / 2, 120), rect.bottom);
+        });
+        button.addEventListener("blur", hideTooltip);
+        button.addEventListener("click", hideTooltip);
+      });
+    }
+
     function updateSelectedItemScope(itemKey) {
       const scopeContainer = document.getElementById('selectedItemScope');
       if (!scopeContainer) return;
@@ -3326,7 +3495,15 @@ withholding_setup: {
       }
       const restoredState = options.restoredState || null;
 
-      document.getElementById('selectedItemTitle').textContent = data.title;
+      const selectedTitle = document.getElementById('selectedItemTitle');
+      selectedTitle.textContent = data.title;
+      const selectedItemCode = serviceItemMeta[itemKey]?.code;
+      if (selectedItemCode) {
+        const codeSpan = document.createElement("span");
+        codeSpan.className = "selected-item-code";
+        codeSpan.textContent = selectedItemCode;
+        selectedTitle.append(document.createTextNode(" "), codeSpan);
+      }
       scheduleStep3BackLayout();
 
       const identitySelect = document.getElementById("identitySelect");
@@ -4786,6 +4963,7 @@ if (window.ResizeObserver) {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+  setupServiceItemMetadata();
   // 將初始畫面設為站內第一層，之後每進入一層都會建立瀏覽器歷史紀錄。
   try {
     history.replaceState({ appStep: 1 }, '', '#step-1');
