@@ -706,6 +706,32 @@ a {
   opacity: 1;
   visibility: visible;
 }
+/* 手機／觸控裝置：用途資訊圖示，與項目文字保持適當距離 */
+.service-purpose-info {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-left: 0.45rem;
+  padding: 0;
+  color: #92400e;
+  background: #fef3c7;
+  border: 1px solid #d6a94b;
+  border-radius: 50%;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1;
+  vertical-align: middle;
+  cursor: pointer;
+  flex: 0 0 auto;
+  user-select: none;
+}
+@media (hover: none), (pointer: coarse) {
+  .service-purpose-info {
+    display: inline-flex;
+  }
+}
 
 /* 第三頁標題中的系統代號不加粗；列印與複製使用原始資料標題，不會帶出代號 */
 .selected-item-code {
@@ -3349,8 +3375,19 @@ withholding_setup: {
           }
         }
 
+        // 有用途說明才加資訊圖示；用途空白的項目不顯示圖示，也不建立提示窗。
         if (metadata.purpose) {
           button.setAttribute("aria-description", `用途：${metadata.purpose}`);
+          if (!label.querySelector(".service-purpose-info")) {
+            const info = document.createElement("span");
+            info.className = "service-purpose-info";
+            info.textContent = "i";
+            info.setAttribute("role", "button");
+            info.setAttribute("tabindex", "0");
+            info.setAttribute("aria-label", `查看用途說明：${metadata.purpose}`);
+            info.setAttribute("title", "點擊查看用途說明");
+            label.appendChild(info);
+          }
         }
       });
 
@@ -3366,14 +3403,17 @@ withholding_setup: {
         if (activeButton) activeButton.removeAttribute("aria-describedby");
         activeButton = null;
       };
-      const positionTooltip = (x, y) => {
+
+      const positionTooltip = (x, y, centered = false) => {
         tooltip.style.left = "0px";
         tooltip.style.top = "0px";
         const rect = tooltip.getBoundingClientRect();
         const margin = 12;
-        const offset = 22;
-        let left = x + offset;
-        if (left + rect.width > window.innerWidth - margin) left = x - rect.width - offset;
+        const offset = centered ? 10 : 22;
+        let left = centered ? x - rect.width / 2 : x + offset;
+        if (!centered && left + rect.width > window.innerWidth - margin) {
+          left = x - rect.width - offset;
+        }
         left = Math.max(margin, Math.min(left, window.innerWidth - rect.width - margin));
         let top = y + offset;
         if (top + rect.height > window.innerHeight - margin) top = y - rect.height - offset;
@@ -3381,7 +3421,8 @@ withholding_setup: {
         tooltip.style.left = `${left}px`;
         tooltip.style.top = `${top}px`;
       };
-      const showTooltip = (button, x, y) => {
+
+      const showTooltip = (button, x, y, centered = false) => {
         const metadata = serviceItemMeta[button.dataset.serviceKey];
         if (!metadata || !metadata.purpose) {
           hideTooltip();
@@ -3391,10 +3432,21 @@ withholding_setup: {
         tooltip.textContent = metadata.purpose;
         button.setAttribute("aria-describedby", tooltip.id);
         tooltip.classList.add("is-visible");
-        positionTooltip(x, y);
+        positionTooltip(x, y, centered);
+      };
+
+      const toggleTouchTooltip = (button, info) => {
+        if (activeButton === button && tooltip.classList.contains("is-visible")) {
+          hideTooltip();
+          return;
+        }
+        const rect = info.getBoundingClientRect();
+        showTooltip(button, rect.left + rect.width / 2, rect.bottom, true);
       };
 
       document.querySelectorAll(".service-item-button[data-service-key]").forEach(button => {
+        const info = button.querySelector(".service-purpose-info");
+
         button.addEventListener("pointerenter", event => {
           if (event.pointerType === "touch") return;
           showTooltip(button, event.clientX, event.clientY);
@@ -3404,14 +3456,43 @@ withholding_setup: {
             positionTooltip(event.clientX, event.clientY);
           }
         });
-        button.addEventListener("pointerleave", hideTooltip);
+        button.addEventListener("pointerleave", event => {
+          // 觸控裝置的 pointerleave 可能在點擊後立即觸發，不可因此關閉提示窗。
+          if (event.pointerType !== "touch") hideTooltip();
+        });
         button.addEventListener("focus", () => {
+          // 主要觸控裝置改由資訊圖示開啟，避免點擊項目時因取得焦點而跳出提示窗。
+          if (window.matchMedia && window.matchMedia("(hover: none), (pointer: coarse)").matches) return;
           const rect = button.getBoundingClientRect();
           showTooltip(button, rect.left + Math.min(rect.width / 2, 120), rect.bottom);
         });
         button.addEventListener("blur", hideTooltip);
         button.addEventListener("click", hideTooltip);
+
+        if (info) {
+          info.addEventListener("click", event => {
+            // 阻止事件傳到外層項目按鈕，避免開啟用途時誤進入第三頁。
+            event.preventDefault();
+            event.stopPropagation();
+            toggleTouchTooltip(button, info);
+          });
+          info.addEventListener("keydown", event => {
+            if (event.key === "Enter" || event.key === " ") {
+              event.preventDefault();
+              event.stopPropagation();
+              toggleTouchTooltip(button, info);
+            }
+          });
+        }
       });
+
+      // 點擊資訊圖示以外的位置即關閉手機用途視窗；點選其他項目也會正常執行原功能。
+      document.addEventListener("click", event => {
+        if (event.target.closest && event.target.closest(".service-purpose-info")) return;
+        hideTooltip();
+      });
+      document.addEventListener("scroll", hideTooltip, true);
+      window.addEventListener("resize", hideTooltip);
     }
 
     function updateSelectedItemScope(itemKey) {
