@@ -822,176 +822,123 @@ select {
       }
     }
 
-    /* 各稅核定資料專用：口語化敘述按鈕與說明視窗 */
-    .plain-language-btn {
-      background-color: #0f766e;
-    }
-    .plain-language-btn:hover {
-      background-color: #115e59;
-    }
-    .plain-language-btn:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-    }
-    .plain-language-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 220;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 1rem;
-      background: rgba(15, 23, 42, 0.68);
-    }
-    .plain-language-dialog {
-      display: flex;
-      flex-direction: column;
-      width: min(100%, 54rem);
-      max-height: min(90vh, 900px);
-      overflow: hidden;
-      color: #1e293b;
-      background: #ffffff;
-      border: 1px solid #cbd5e1;
-      border-radius: 1rem;
-      box-shadow: 0 24px 70px rgba(15, 23, 42, 0.38);
-    }
-    .plain-language-header {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 1rem;
-      padding: 1.25rem 1.5rem;
-      color: #ffffff;
-      background: linear-gradient(135deg, #115e59 0%, #164e63 100%);
-    }
-    .plain-language-header h2 {
-      margin: 0;
-      font-size: 1.35rem;
-      font-weight: 800;
-      line-height: 1.4;
-    }
-    .plain-language-header p {
-      margin-top: 0.35rem;
-      color: #ccfbf1;
-      font-size: 0.9rem;
-      line-height: 1.6;
-    }
-    .plain-language-close-x {
-      flex: 0 0 auto;
+    /* 各稅核定資料：口語化敘述開關；書表與備註均在原窗格內附加輔助說明 */
+    .plain-language-toggle {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      width: 2.25rem;
-      height: 2.25rem;
-      color: #ffffff;
-      border: 1px solid rgba(255,255,255,0.45);
-      border-radius: 0.5rem;
-      font-size: 1.25rem;
-      font-weight: 700;
-    }
-    .plain-language-body {
-      padding: 1.25rem 1.5rem;
-      overflow-y: auto;
-      overscroll-behavior: contain;
-    }
-    .plain-language-intro {
-      padding: 1rem 1.1rem;
-      color: #134e4a;
+      gap: 0.65rem;
+      min-height: 2.75rem;
+      padding: 0.55rem 0.9rem;
+      color: #115e59;
       background: #f0fdfa;
       border: 1px solid #99f6e4;
       border-radius: 0.75rem;
-      font-size: 1rem;
-      line-height: 1.85;
-      white-space: pre-line;
-    }
-    .plain-language-section-title {
-      margin: 1.25rem 0 0.65rem;
-      color: #0f172a;
-      font-size: 1.05rem;
-      font-weight: 800;
-    }
-    .plain-language-docs,
-    .plain-language-notes {
-      margin: 0;
-      padding-left: 1.5rem;
-      color: #334155;
-      font-size: 0.98rem;
-      line-height: 1.85;
-    }
-    /* 全站重設了 ul 的預設項目符號，口語化視窗明確恢復清單標記 */
-    .plain-language-docs { list-style: decimal; }
-    .plain-language-notes { list-style: disc; }
-    .plain-language-docs li,
-    .plain-language-notes li {
-      padding-left: 0.2rem;
-      margin: 0.35rem 0;
-    }
-    .plain-language-notes-wrap {
-      margin-top: 1.2rem;
-      padding: 0.95rem 1.1rem;
-      background: #fffbeb;
-      border: 1px solid #fde68a;
-      border-radius: 0.75rem;
-    }
-    .plain-language-notes-wrap .plain-language-section-title {
-      margin-top: 0;
-      color: #78350f;
-    }
-    .plain-language-disclaimer {
-      margin-top: 1.1rem;
-      padding-top: 0.85rem;
-      color: #64748b;
-      border-top: 1px solid #e2e8f0;
-      font-size: 0.85rem;
-      line-height: 1.65;
-    }
-    .plain-language-footer {
-      display: flex;
-      justify-content: flex-end;
-      flex-wrap: wrap;
-      gap: 0.65rem;
-      padding: 1rem 1.5rem;
-      background: #f8fafc;
-      border-top: 1px solid #e2e8f0;
-    }
-    .plain-language-action {
-      min-height: 2.7rem;
-      padding: 0.6rem 1rem;
-      border-radius: 0.6rem;
       font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+      transition: background-color 150ms ease, border-color 150ms ease;
     }
-    .plain-language-copy {
-      color: #ffffff;
+    .plain-language-toggle:hover {
+      background: #ccfbf1;
+      border-color: #5eead4;
+    }
+    .plain-language-toggle input {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .plain-language-switch-track {
+      position: relative;
+      flex: 0 0 auto;
+      width: 2.65rem;
+      height: 1.45rem;
+      background: #94a3b8;
+      border-radius: 9999px;
+      transition: background-color 150ms ease;
+    }
+    .plain-language-switch-track::after {
+      content: "";
+      position: absolute;
+      top: 0.15rem;
+      left: 0.15rem;
+      width: 1.15rem;
+      height: 1.15rem;
+      background: #ffffff;
+      border-radius: 50%;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.25);
+      transition: transform 150ms ease;
+    }
+    .plain-language-toggle input:checked + .plain-language-switch-track {
       background: #0f766e;
     }
-    .plain-language-copy:hover {
-      background: #115e59;
+    .plain-language-toggle input:checked + .plain-language-switch-track::after {
+      transform: translateX(1.2rem);
     }
-    .plain-language-close {
-      color: #334155;
-      background: #e2e8f0;
+    .plain-language-toggle input:focus-visible + .plain-language-switch-track {
+      outline: 3px solid #f59e0b;
+      outline-offset: 3px;
     }
-    .plain-language-close:hover {
-      background: #cbd5e1;
+    .plain-language-toggle input:disabled + .plain-language-switch-track {
+      opacity: 0.45;
     }
-    #plainLanguageCopyStatus {
-      align-self: center;
-      margin-right: auto;
-      color: #0f766e;
-      font-size: 0.875rem;
+    .plain-language-toggle:has(input:disabled) {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+    #docList.tax-history-plain-language-active > li {
+      flex-wrap: wrap;
+    }
+    .tax-history-inline-plain-language {
+      flex: 0 0 calc(100% - 36px);
+      width: calc(100% - 36px);
+      margin: 0.35rem 0 0 28px;
+      padding: 0.45rem 0.7rem;
+      color: #1e40af;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 0.5rem;
+      font-size: 0.88rem;
+      font-weight: 500;
+      line-height: 1.65;
+      white-space: pre-line;
+      overflow-wrap: anywhere;
+    }
+    .tax-history-inline-plain-language-group {
+      margin: 0.45rem 0 0.85rem;
+      padding: 0.6rem 0.85rem;
+      color: #1e40af;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 0.6rem;
+      font-size: 0.88rem;
+      line-height: 1.65;
+    }
+    .tax-history-inline-plain-language-group p {
+      margin: 0.2rem 0;
+      white-space: pre-line;
+      overflow-wrap: anywhere;
+    }
+    .tax-history-inline-plain-language-group.special {
+      color: #991b1b;
+      background: #fff7f7;
+      border-color: #fecaca;
+    }
+    .tax-history-inline-plain-language-group.notice {
+      color: #78350f;
+      background: #fffbeb;
+      border-color: #fde68a;
     }
     @media (max-width: 520px) {
-      .plain-language-header,
-      .plain-language-body,
-      .plain-language-footer {
-        padding-left: 1rem;
-        padding-right: 1rem;
+      .plain-language-toggle {
+        width: 100%;
+        justify-content: flex-start;
       }
-      .plain-language-footer > button {
-        flex: 1 1 auto;
-      }
-      #plainLanguageCopyStatus {
-        flex-basis: 100%;
+      .tax-history-inline-plain-language {
+        flex-basis: calc(100% - 32px);
+        width: calc(100% - 32px);
+        margin-left: 24px;
       }
     }
 
@@ -1472,10 +1419,12 @@ select {
           <button type="button" onclick="printChecklist()" class="print-friendly-btn text-white font-bold py-2.5 px-4 rounded-xl shadow transition-all flex items-center gap-2 cursor-pointer">
             🖨️ 友善列印
           </button>
-          <button type="button" id="plainLanguageBtn" onclick="openTaxHistoryPlainLanguage()" class="hidden plain-language-btn text-white font-bold py-2.5 px-4 rounded-xl shadow transition-all flex items-center gap-2 cursor-pointer" disabled aria-describedby="plainLanguageButtonHelp">
-            🗣️ 口語化敘述
-          </button>
-          <span id="plainLanguageButtonHelp" class="sr-only">僅適用於各稅核定資料；請先選擇業別及申請人身分。</span>
+          <label id="plainLanguageToggleWrap" class="hidden plain-language-toggle" title="開啟後，在原始書表及備註下方顯示口語化說明">
+            <input type="checkbox" id="plainLanguageToggle" onchange="toggleTaxHistoryPlainLanguage(this.checked)" disabled aria-describedby="plainLanguageToggleHelp">
+            <span class="plain-language-switch-track" aria-hidden="true"></span>
+            <span>🗣️ 口語化敘述</span>
+          </label>
+          <span id="plainLanguageToggleHelp" class="sr-only">僅適用於各稅核定資料；請先選擇申請業別及申請人身分。開啟後會在原始書表及備註下方顯示口語化說明。</span>
         </div>
 
         <!-- 固定溫馨提醒：位於複製按鈕下方 -->
@@ -1529,34 +1478,6 @@ select {
     <a href="#footerArea" accesskey="Z" class="accesskey-link" title="下方頁尾區定位點">下方頁尾區定位點（Z）</a>
     <p>了解更多，請至：1. 各地國稅局/稽徵所櫃檯辦理 | 2. 財政部稅務入口網 | 免付費電話：0800-000-321</p>
   </footer>
-
-  <!-- 各稅核定資料口語化敘述視窗：只讀取目前第三頁已選取的內容 -->
-  <div id="plainLanguageBackdrop" class="plain-language-backdrop hidden" role="presentation" onclick="if(event.target === this) closeTaxHistoryPlainLanguage()">
-    <section id="plainLanguageDialog" class="plain-language-dialog" role="dialog" aria-modal="true" aria-labelledby="plainLanguageTitle" aria-describedby="plainLanguageIntro">
-      <div class="plain-language-header">
-        <div>
-          <h2 id="plainLanguageTitle">🗣️ 口語化說明</h2>
-          <p>將目前選擇的檢附書表及備註，整理成方便向民眾說明的文字。</p>
-        </div>
-        <button type="button" class="plain-language-close-x" aria-label="關閉口語化說明" onclick="closeTaxHistoryPlainLanguage()">×</button>
-      </div>
-      <div class="plain-language-body">
-        <div id="plainLanguageIntro" class="plain-language-intro"></div>
-        <h3 class="plain-language-section-title">📋 您可以這樣向民眾說明</h3>
-        <ol id="plainLanguageDocs" class="plain-language-docs"></ol>
-        <div id="plainLanguageNotesWrap" class="plain-language-notes-wrap hidden">
-          <h3 class="plain-language-section-title">💡 另外提醒</h3>
-          <ul id="plainLanguageNotes" class="plain-language-notes"></ul>
-        </div>
-        <p class="plain-language-disclaimer">本段文字是依目前選擇的條件，將原始清單改寫成較容易理解的說法；如涉及資格、期限或文件效力，仍請以原始正式清單及主管機關規定為準。</p>
-      </div>
-      <div class="plain-language-footer">
-        <span id="plainLanguageCopyStatus" role="status" aria-live="polite"></span>
-        <button type="button" id="plainLanguageCopyBtn" class="plain-language-action plain-language-copy" onclick="copyTaxHistoryPlainLanguage()">📋 複製口語化內容</button>
-        <button type="button" class="plain-language-action plain-language-close" onclick="closeTaxHistoryPlainLanguage()">關閉</button>
-      </div>
-    </section>
-  </div>
 
   <!-- 自訂系統通知框：不會被手機瀏覽器的原生提示限制影響 -->
   <div id='notificationDialog' class="notification-backdrop hidden" role="alertdialog" aria-modal="true" aria-labelledby="notificationTitle" aria-describedby="notificationMessage">
@@ -2665,7 +2586,7 @@ withholding_setup: {
       { path: "查詢作業 > 1. 各稅核定資料 > 2. 遺產稅核定資料查詢 > 繼承人（大陸籍配偶）", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["繼承人", "大陸籍配偶", "大陸配偶"], key: "tax_history", targetTaxType: "estate_tax", targetIdentity: "mainland_spouse", isReady: true },
       { path: "查詢作業 > 1. 各稅核定資料 > 2. 遺產稅核定資料查詢 > 繼承人（外籍人士）", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["繼承人", "外籍人士", "外國人"], key: "tax_history", targetTaxType: "estate_tax", targetIdentity: "foreign", isReady: true },
       { path: "查詢作業 > 1. 各稅核定資料 > 2. 遺產稅核定資料查詢 > 繼承人（未成年人）", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["繼承人", "未成年人", "法定代理人", "監護人"], key: "tax_history", targetTaxType: "estate_tax", targetIdentity: "minor", isReady: true },
-      { path: "查詢作業 > 1. 各稅核定資料 > 2. 遺產稅核定資料查詢 > 死亡診斷證明書", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["死亡診斷證明書", "死亡證明", "載有死亡日期之戶口名簿"], key: "tax_history", targetTaxType: "estate_tax", targetIdentity: "citizen", isReady: true },
+      { path: "查詢作業 > 1. 各稅核定資料 > 2. 遺產稅核定資料查詢 > 死亡診斷證明書、載有死亡日期之戶口名簿", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["死亡診斷證明書", "死亡證明", "載有死亡日期之戶口名簿"], key: "tax_history", targetTaxType: "estate_tax", targetIdentity: "citizen", isReady: true },
       { path: "查詢作業 > 1. 各稅核定資料 > 2. 遺產稅核定資料查詢 > 親屬關係證明文件", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["親屬關係證明文件", "親屬關係證明"], key: "tax_history", targetTaxType: "estate_tax", targetIdentity: "citizen", isReady: true },
       { path: "查詢作業 > 1. 各稅核定資料 > 2. 遺產稅核定資料查詢 > 詳細記事戶口名簿、戶籍謄本", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["詳細記事戶口名簿、戶籍謄本"], key: "tax_history", targetTaxType: "estate_tax", targetIdentity: "minor", isReady: true },
       { path: "查詢作業 > 1. 各稅核定資料 > 3. 贈與稅核定資料查詢", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["贈與稅核定資料查詢", "贈與稅核定"], key: "tax_history", targetTaxType: "gift_tax", isReady: true },
@@ -2673,7 +2594,7 @@ withholding_setup: {
       { path: "查詢作業 > 1. 各稅核定資料 > 3. 贈與稅核定資料查詢 > 贈與人（外籍人士）", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["贈與人", "外籍人士", "外國人"], key: "tax_history", targetTaxType: "gift_tax", targetIdentity: "foreign_citizen", isReady: true },
       { path: "查詢作業 > 1. 各稅核定資料 > 3. 贈與稅核定資料查詢 > 贈與人（大陸人士）", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["贈與人", "大陸人士", "大陸地區人民"], key: "tax_history", targetTaxType: "gift_tax", targetIdentity: "mainland_citizen", isReady: true },
       { path: "查詢作業 > 1. 各稅核定資料 > 3. 贈與稅核定資料查詢 > 贈與人已死亡，由繼承人提出申請查詢者", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["贈與人已死亡", "繼承人"], key: "tax_history", targetTaxType: "gift_tax", targetIdentity: "heir_gift", isReady: true },
-      { path: "查詢作業 > 1. 各稅核定資料 > 3. 贈與稅核定資料查詢 > 死亡診斷證明書", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["死亡診斷證明書", "死亡證明", "載有死亡日期之戶口名簿"], key: "tax_history", targetTaxType: "gift_tax", targetIdentity: "heir_gift", isReady: true },
+      { path: "查詢作業 > 1. 各稅核定資料 > 3. 贈與稅核定資料查詢 > 死亡診斷證明書、載有死亡日期之戶口名簿", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["死亡診斷證明書", "死亡證明", "載有死亡日期之戶口名簿"], key: "tax_history", targetTaxType: "gift_tax", targetIdentity: "heir_gift", isReady: true },
       { path: "查詢作業 > 1. 各稅核定資料 > 4. 證券交易稅核定資料查詢", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["證券交易稅核定資料查詢", "證券交易稅"], key: "tax_history", targetTaxType: "securities_transaction_tax", isReady: true },
       { path: "查詢作業 > 1. 各稅核定資料 > 4. 證券交易稅核定資料查詢 > 代徵人（個人）", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["代徵人", "個人"], key: "tax_history", targetTaxType: "securities_transaction_tax", targetIdentity: "indiv", isReady: true },
       { path: "查詢作業 > 1. 各稅核定資料 > 4. 證券交易稅核定資料查詢 > 代徵人（營利事業）", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["代徵人", "營利事業"], key: "tax_history", targetTaxType: "securities_transaction_tax", targetIdentity: "corp_biz", isReady: true },
@@ -2718,9 +2639,8 @@ withholding_setup: {
       { path: "查詢作業 > 5. 被繼承人財產、所得及贈與資料查詢 > 繼承人（大陸籍配偶）", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["大陸籍", "配偶"], key: "deceased_data", targetIdentity: "mainland_spouse", isReady: true },
       { path: "查詢作業 > 5. 被繼承人財產、所得及贈與資料查詢 > 繼承人（外籍人士）", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["外籍人士", "外國人"], key: "deceased_data", targetIdentity: "foreign", isReady: true },
       { path: "查詢作業 > 5. 被繼承人財產、所得及贈與資料查詢 > 繼承人（未成年人）", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["繼承人（未成年人）", "未成年繼承人", "法定代理人", "監護人", "詳細記事戶口名簿", "詳細記事戶籍謄本"], key: "deceased_data", targetIdentity: "minor", isReady: true },
-      { path: "查詢作業 > 5. 被繼承人財產、所得及贈與資料查詢 > > 死亡診斷證明書", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["死亡診斷證明書", "死亡證明"], key: "deceased_data", targetIdentity: "citizen", isReady: true },
+      { path: "查詢作業 > 5. 被繼承人財產、所得及贈與資料查詢 > > 死亡診斷證明書、載有死亡日期之戶口名簿影本", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["死亡診斷證明書", "死亡證明", "載有死亡日期之戶口名簿"], key: "deceased_data", targetIdentity: "citizen", isReady: true },
       { path: "查詢作業 > 5. 被繼承人財產、所得及贈與資料查詢 > > 被繼承人除戶謄本", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["被繼承人除戶謄本", "除戶謄本", "被繼承人除戶"], key: "deceased_data", targetIdentity: "citizen", isReady: true },
-      { path: "查詢作業 > 5. 被繼承人財產、所得及贈與資料查詢 > > 載有死亡日期之戶口名簿影本", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["載有死亡日期之戶口名簿", "死亡戶口名簿"], key: "deceased_data", targetIdentity: "citizen", isReady: true },
       { path: "查詢作業 > 5. 被繼承人財產、所得及贈與資料查詢 > > 與被繼承人親屬關係證明文件", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: [ "親屬關係證明文件", "親屬關係證明"], key: "deceased_data", targetIdentity: "citizen", isReady: true },
       { path: "查詢作業 > 6. 債權人查調債務人課稅資料查詢 > 債權人（個人）", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["債權人", "個人"], key: "creditor_data", targetIdentity: "citizen", isReady: true },
       { path: "查詢作業 > 6. 債權人查調債務人課稅資料查詢 > 債權人（營利事業）", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["債權人（營利事業）", "營利事業債權人", "公司債權人", "主管機關最新核准設立文件"], key: "creditor_data", targetIdentity: "corp_biz", isReady: true },
@@ -2743,7 +2663,7 @@ withholding_setup: {
       { path: "查詢作業 > 9. 全國贈與資料查詢 > 贈與人已死亡，由繼承人提出申請查詢者", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["贈與人已死亡", "繼承人"], key: "gift_tax", targetIdentity: "heir_gift", isReady: true },
 
       { path: "申辦作業 > 1. 遺產稅延期申報 > 繼承人（滿18歲之個人）", badgeText: "申辦作業", badgeClass: "bg-purple-100 text-purple-900", keywords: ["繼承人", "滿18歲", "個人"], key: "estate_tax_extension", targetIdentity: "citizen", isReady: true },
-      { path: "申辦作業 > 1. 遺產稅延期申報 > 繼承人（滿18歲之個人） > 死亡診斷證明書或載有死亡日期之戶口名簿", badgeText: "申辦作業", badgeClass: "bg-purple-100 text-purple-900", keywords: ["死亡診斷證明書或載有死亡日期之戶口名簿"], key: "estate_tax_extension", targetIdentity: "citizen", isReady: true },
+      { path: "申辦作業 > 1. 遺產稅延期申報 > 繼承人（滿18歲之個人） > 死亡診斷證明書或載有死亡日期之戶口名簿", badgeText: "申辦作業", badgeClass: "bg-purple-100 text-purple-900", keywords: ["死亡診斷證明書", "死亡證明", "載有死亡日期之戶口名簿"], key: "estate_tax_extension", targetIdentity: "citizen", isReady: true },
       { path: "申辦作業 > 1. 遺產稅延期申報 > 繼承人（大陸地區人民）", badgeText: "申辦作業", badgeClass: "bg-purple-100 text-purple-900", keywords: ["繼承人", "大陸地區人民", "大陸人士"], key: "estate_tax_extension", targetIdentity: "mainland", isReady: true },
       { path: "申辦作業 > 1. 遺產稅延期申報 > 繼承人（大陸地區人民） > 內政部移民署核發之臺灣地區入出境許可證/居留證正本（※有效期間內）", badgeText: "申辦作業", badgeClass: "bg-purple-100 text-purple-900", keywords: ["入出境許可證或居留證"], key: "estate_tax_extension", targetIdentity: "mainland", isReady: true }, 
       { path: "申辦作業 > 1. 遺產稅延期申報 > 繼承人（大陸籍配偶）", badgeText: "申辦作業", badgeClass: "bg-purple-100 text-purple-900", keywords: ["繼承人（大陸籍配偶）", "大陸籍配偶", "親屬關係證明", "海峽交流基金會驗證"], key: "estate_tax_extension", targetIdentity: "mainland_spouse", isReady: true },
@@ -2758,7 +2678,8 @@ withholding_setup: {
         path: `申辦作業 > 3. 扣繳單位設立、變更登記（統一編號編配） > ${item.name}`,
         badgeText: "申辦作業",
         badgeClass: "bg-purple-100 text-purple-900",
-        keywords: [item.name, "主管機關核准文件及相關證書影本", "考試及格證書", "開業執照", "執業執照"],
+        // 申請人／業別名稱及常見共用書表不另外塞入搜尋關鍵字，避免第三欄內容造成過多命中。
+        keywords: [],
         key: "withholding_setup",
         targetIdentity: item.id,
         isReady: true
@@ -2768,9 +2689,8 @@ withholding_setup: {
       { path: "核發書證 > 1. 各項稅款補發稅單 > 納稅義務人（大陸人士）", badgeText: "核發書證", badgeClass: "bg-teal-100 text-teal-800", keywords: ["大陸人士", "大陸地區人民"], key: "issuance_item1", targetIdentity: "mainland_citizen", isReady: true },
       { path: "核發書證 > 1. 各項稅款補發稅單 > 營利事業", badgeText: "核發書證", badgeClass: "bg-teal-100 text-teal-800", keywords: ["營利事業", "公司"], key: "issuance_item1", targetIdentity: "corp_biz", isReady: true },
       { path: "核發書證 > 1. 各項稅款補發稅單 > 機關團體", badgeText: "核發書證", badgeClass: "bg-teal-100 text-teal-800", keywords: ["機關團體", "法人"], key: "issuance_item1", targetIdentity: "corp_group", isReady: true },
-      { path: "核發書證 > 2. 補發遺產稅不動產公同共有同意移轉證明書 > 繼承人（滿18歲之個人） > 死亡診斷證明書", badgeText: "核發書證", badgeClass: "bg-teal-100 text-teal-800", keywords: ["死亡診斷證明書", "死亡證明"], key: "issuance_item2", targetIdentity: "citizen", isReady: true },
+      { path: "核發書證 > 2. 補發遺產稅不動產公同共有同意移轉證明書 > 繼承人（滿18歲之個人） > 死亡診斷證明書、載有死亡日期之戶口名簿影本", badgeText: "核發書證", badgeClass: "bg-teal-100 text-teal-800", keywords: ["死亡診斷證明書", "死亡證明", "載有死亡日期之戶口名簿"], key: "issuance_item2", targetIdentity: "citizen", isReady: true },
       { path: "核發書證 > 2. 補發遺產稅不動產公同共有同意移轉證明書 > 繼承人（滿18歲之個人） > 被繼承人除戶謄本", badgeText: "核發書證", badgeClass: "bg-teal-100 text-teal-800", keywords: ["被繼承人除戶謄本", "除戶謄本", "被繼承人除戶"], key: "issuance_item2", targetIdentity: "citizen", isReady: true },
-      { path: "核發書證 > 2. 補發遺產稅不動產公同共有同意移轉證明書 > 繼承人（滿18歲之個人） > 載有死亡日期之戶口名簿影本", badgeText: "核發書證", badgeClass: "bg-teal-100 text-teal-800", keywords: ["載有死亡日期之戶口名簿", "死亡戶口名簿"], key: "issuance_item2", targetIdentity: "citizen", isReady: true },
       { path: "核發書證 > 2. 補發遺產稅不動產公同共有同意移轉證明書 > 繼承人（滿18歲之個人） > 與被繼承人親屬關係證明文件", badgeText: "核發書證", badgeClass: "bg-teal-100 text-teal-800", keywords: ["親屬關係證明文件", "親屬關係證明"], key: "issuance_item2", targetIdentity: "citizen", isReady: true },
       { path: "核發書證 > 2. 補發遺產稅不動產公同共有同意移轉證明書 > 繼承人（大陸地區人民）", badgeText: "核發書證", badgeClass: "bg-teal-100 text-teal-800", keywords: ["大陸人", "大陸地區"], key: "issuance_item2", targetIdentity: "mainland", isReady: true },
       { path: "核發書證 > 2. 補發遺產稅不動產公同共有同意移轉證明書 > 繼承人（大陸籍配偶）", badgeText: "核發書證", badgeClass: "bg-teal-100 text-teal-800", keywords: ["大陸籍", "配偶"], key: "issuance_item2", targetIdentity: "mainland_spouse", isReady: true },
@@ -2810,9 +2730,9 @@ withholding_setup: {
     ];
 
     // ==================== 深層檢索資料庫一致性與索引優化 ====================
-    // 以 systemData 第三頁 options 的 name 作為「申請人／身分類別」唯一標準，
-    // 自動校正深層檢索資料庫的第 3 欄；若原第 3 欄其實是應備文件，則移到第 4 欄。
-    // 同時保留原始 keywords 作為同義詞／常用搜尋詞，避免校正名稱後反而漏搜。
+    // 以第三頁實際選項名稱校正搜尋顯示文字；申請人與檢附書表合併在同一個末層欄位。
+    // 各稅核定資料保留「稅別」作為類別；扣繳單位業別及限制代理原因則保留為原有類別。
+    // 搜尋只使用作業名稱、文件細項及資料中已指定的少量關鍵字，不自動把申請人名稱擴充為關鍵字。
     function normalizeSearchText(value = "") {
       return String(value)
         .normalize("NFKC")
@@ -2847,6 +2767,19 @@ withholding_setup: {
       return option && option.name ? String(option.name).trim() : "";
     }
 
+    function stripApplicantFromDocumentSegment(value, applicantName) {
+      const text = String(value ?? "").trim();
+      if (!text || !applicantName) return text;
+      const separators = ["／", "/"];
+      for (const separator of separators) {
+        const index = text.indexOf(separator);
+        if (index > -1 && normalizeSearchText(text.slice(0, index)) === normalizeSearchText(applicantName)) {
+          return text.slice(index + 1).trim();
+        }
+      }
+      return text;
+    }
+
     deepSearchDatabase.forEach(item => {
       const originalColumns = item.path
         .split(">")
@@ -2854,90 +2787,83 @@ withholding_setup: {
         .filter(Boolean);
 
       const canonicalApplicant = getCanonicalApplicantName(item);
-      const originalApplicant = originalColumns.length >= 3 ? originalColumns[2] : "";
+      const isTaxHistoryEntry = item.key === "tax_history" && Boolean(item.targetTaxType);
+      const isProxyReasonEntry = item.key === "other_proxy_restriction";
+      const isWithholdingTypeEntry = item.key === "withholding_setup";
+      const section = originalColumns[0] || "";
+      const title = originalColumns[1] || "";
+      let category = "";
+      let applicant = canonicalApplicant || "";
+      let detail = "";
+      let applicantOnly = false;
+      let displayColumns = [];
 
-      if (canonicalApplicant) {
-        // 基準：第 1 欄＝作業區、第 2 欄＝作業名稱、第 3 欄＝申請人／身分類別、第 4 欄起＝文件／細項。
-        // 各稅核定資料第7項保留「7. 小規模營利事業營業額核定資料查詢」為第3欄，申請人放第4欄。
-        if (item.key === "tax_history" && item.targetTaxType && originalColumns.length >= 4) {
-          originalColumns[originalColumns.length - 1] = canonicalApplicant;
-        } else if (originalColumns.length === 2) {
-          originalColumns.push(canonicalApplicant);
-        } else if (
-          item.key === "deceased_data" &&
-          String(item.targetIdentity) === "citizen" &&
-          originalColumns.length === 3 &&
-          normalizeSearchText(originalApplicant) !== normalizeSearchText(canonicalApplicant)
-        ) {
-          // 被繼承人查詢的四筆資料原先把「死亡診斷證明書／除戶謄本／戶口名簿／親屬關係證明」
-          // 直接放在第 3 欄，實際上它們是文件細項，應保留為第 4 欄。
-          originalColumns.splice(2, 0, canonicalApplicant);
-        } else if (
-          item.key === "other_proxy_restriction" &&
-          originalColumns.length >= 3 &&
-          normalizeSearchText(originalApplicant) !== normalizeSearchText(canonicalApplicant)
-        ) {
-          // 第 3 欄固定放申請人；第 4 欄起保留申請原因與證明文件。
-          originalColumns.splice(2, 0, canonicalApplicant);
-        } else if (
-          item.key === "gift_tax_extension" &&
-          String(item.targetIdentity) === "donor" &&
-          originalColumns.length === 3 &&
-          normalizeSearchText(originalApplicant) !== normalizeSearchText(canonicalApplicant)
-        ) {
-          // 贈與稅延期申報的「贈與契約書」原先誤作第 3 欄，實際上是應備文件細項。
-          originalColumns.splice(2, 0, canonicalApplicant);
-        } else {
-          originalColumns[2] = canonicalApplicant;
-        }
+      if (isTaxHistoryEntry) {
+        // 各稅核定資料：第二層為項目、第三層為稅別；文件名稱單獨放在最後一層，
+        // 不再把「納稅義務人（外籍人士）」等申請人名稱重複接在書表名稱前面。
+        category = originalColumns[2] || "";
+        const rawLeafParts = originalColumns.slice(3)
+          .map(part => stripApplicantFromDocumentSegment(part, canonicalApplicant))
+          .filter(Boolean);
+        const leafParts = rawLeafParts.filter(part =>
+          normalizeSearchText(part) !== normalizeSearchText(canonicalApplicant)
+        );
+        applicantOnly = Boolean(canonicalApplicant && rawLeafParts.length > 0 && leafParts.length === 0);
+        detail = leafParts.join(" > ");
+        displayColumns = [section, title, category, detail].filter(Boolean);
+      } else if (isProxyReasonEntry || isWithholdingTypeEntry) {
+        // 限制代理的「原因」及扣繳單位的「業別」本身就是類別；文件名稱保持獨立。
+        category = originalColumns[2] || "";
+        detail = originalColumns.slice(3)
+          .map(part => stripApplicantFromDocumentSegment(part, canonicalApplicant))
+          .filter(Boolean)
+          .join(" > ");
+        displayColumns = [section, title, category, detail].filter(Boolean);
+      } else {
+        // 一般作業：若最後一層是檢附書表，只顯示書表名稱，不重複顯示申請人。
+        const rawLeafParts = originalColumns.slice(2)
+          .map(part => stripApplicantFromDocumentSegment(part, canonicalApplicant))
+          .filter(Boolean);
+        const leafParts = rawLeafParts.filter((part, index) => {
+          // 申請人名稱只有在後面另有文件時才移除；單獨的申請類別仍保留原搜尋入口。
+          const isApplicant = canonicalApplicant &&
+            normalizeSearchText(part) === normalizeSearchText(canonicalApplicant);
+          return !(isApplicant && rawLeafParts.length > 1);
+        });
+        detail = leafParts.length && originalColumns.length > 3
+          ? leafParts.slice(-1).join(" > ")
+          : "";
+        displayColumns = [section, title, ...leafParts].filter(Boolean);
       }
 
-      item.path = originalColumns.join(" > ");
-
-      // 保留校正前的第 3 欄名稱做為搜尋同義詞，兼容使用者熟悉的舊稱呼。
-      const legacyApplicantAlias =
-        canonicalApplicant &&
-        originalApplicant &&
-        normalizeSearchText(originalApplicant) !== normalizeSearchText(canonicalApplicant)
-          ? [
-              originalApplicant,
-              originalApplicant.split(/[（(]/)[0].trim()
-            ]
-          : [];
-
-      const currentColumns = item.path
-        .split(">")
-        .map(column => column.trim())
-        .filter(Boolean);
+      item.path = displayColumns.join(" > ");
 
       const preservedKeywords = Array.isArray(item.keywords) ? [...item.keywords] : [];
+      const taxHistoryApplicantOnly = isTaxHistoryEntry && applicantOnly;
 
       item.searchFields = {
-        section: currentColumns[0] || "",
-        title: (currentColumns[1] || "").replace(/^\d+\.\s*/, "").trim(),
-        applicant: currentColumns[2] || "",
-        detail: currentColumns.slice(3).join(" > ").trim(),
-        aliases: uniqueStrings(preservedKeywords)
+        section,
+        title: title.replace(/^\d+\.\s*/, "").trim(),
+        category,
+        applicant,
+        detail,
+        aliases: uniqueStrings(taxHistoryApplicantOnly ? [] : preservedKeywords)
       };
 
-      // 關鍵字維持原資料；第三欄補成完整名稱，但不新增「納稅義務人」等關鍵字。
-      item.keywords = preservedKeywords;
+      // 申請人名稱不會作為文件前綴或自動新增關鍵字；保留原本明確指定的關鍵字。
+      item.keywords = taxHistoryApplicantOnly ? [] : preservedKeywords;
 
-      // 建立實際供搜尋排序使用的索引。
-      // 搜尋來源：作業區、第 2 欄作業名稱、第 4 欄起文件／細項、以及原有 keywords。
-      // 第 3 欄完整申請人名稱僅供顯示，不進入搜尋索引。
+      // 搜尋來源：作業區、項目名稱、文件細項及原先明確指定的少量同義詞。
+      // 不將申請人欄位自動加入索引，避免「營利事業、公司」等詞造成過度命中。
       item._normalizedSearchFields = [
         { value: normalizeSearchText(item.searchFields.section), weight: 20 },
         { value: normalizeSearchText(item.searchFields.title), weight: 100 },
-        // 第 3 欄「申請人」只作為畫面顯示，不作為搜尋詞來源。
-        // 因此即使顯示為「納稅義務人（外籍人士）」，也不會因此新增「納稅義務人」的可搜尋詞。
         { value: normalizeSearchText(item.searchFields.detail), weight: 80 },
         ...item.searchFields.aliases.map(alias => ({
           value: normalizeSearchText(alias),
           weight: 60
         }))
       ].filter(field => field.value);
-
     });
 
     function scoreSearchItem(item, normalizedQuery) {
@@ -3213,6 +3139,12 @@ withholding_setup: {
       } else if (event.key === 'Enter' && activeSearchIndex >= 0) {
         event.preventDefault();
         selectSearchResult(activeSearchIndex);
+      } else if (event.key === 'Enter' && currentSearchMatches.length === 0) {
+        const searchInput = document.getElementById('searchInput');
+        if (searchInput && searchInput.value.trim()) {
+          event.preventDefault();
+          recordNoResultSearch(searchInput.value);
+        }
       } else if (event.key === 'Tab') {
         closeAllDropdowns();
       }
@@ -3265,6 +3197,7 @@ withholding_setup: {
       searchInput.value = '';
       searchInput.style.height = '52px';
       document.getElementById('clearSearchBtn').classList.add('hidden');
+      if (typeof lastRecordedNoResultQuery !== 'undefined') lastRecordedNoResultQuery = '';
       closeAllDropdowns();
     }
 
@@ -3387,6 +3320,10 @@ withholding_setup: {
       currentSelectedItemKey = itemKey;
       const data = systemData[itemKey];
       if (!data) return;
+      // 使用統計：只計算實際選取作業；瀏覽器返回／狀態還原不重複計次。
+      if (options.recordHistory !== false && !options.restoredState) {
+        recordServiceUsage(itemKey, data.title);
+      }
       const restoredState = options.restoredState || null;
 
       document.getElementById('selectedItemTitle').textContent = data.title;
@@ -3549,7 +3486,7 @@ if (itemKey === "withholding_setup") {
 
 function renderChecklist() {
     if (!currentSelectedItemKey) return;
-    updateTaxHistoryPlainLanguageButton();
+    clearTaxHistoryInlinePlainLanguage();
 
     const docList = document.getElementById("docList");
     docList.innerHTML = "";
@@ -3831,6 +3768,7 @@ let docs = [];
 
     syncThirdStepHistory();
     updateTaxHistoryPlainLanguageButton();
+    renderTaxHistoryInlinePlainLanguage();
 }
 
 function getThirdStepState() {
@@ -3867,6 +3805,8 @@ function getTextWithLineBreaks(element) {
         if (!element) return "";
 
         const clone = element.cloneNode(true);
+        // 擷取正式備註文字時，排除畫面上附加的口語化輔助文字，避免複製／列印重複。
+        clone.querySelectorAll(".tax-history-inline-plain-language, .tax-history-inline-plain-language-group").forEach(node => node.remove());
         clone.querySelectorAll("br").forEach(br => {
             br.replaceWith(document.createTextNode("\n"));
         });
@@ -3964,7 +3904,10 @@ function generateFormattedText() {
         
         const docListItems = document.querySelectorAll("#docList li");
         docListItems.forEach((li) => {
-            let textContent = li.innerText.trim();
+            // 複製／列印原始清單時先排除畫面上的口語化小字，避免與最後追加的口語化段落重複。
+            const originalLi = li.cloneNode(true);
+            originalLi.querySelectorAll(".tax-history-inline-plain-language").forEach(node => node.remove());
+            let textContent = originalLi.innerText.trim();
             let cleanText = textContent.replace(/^[✔☑-]\s*/, '');
             let lines = cleanText.split('\n').map(l => l.trim()).filter(l => l);
             
@@ -4052,6 +3995,15 @@ function generateFormattedText() {
         // 僅附加於「複製清單」產生的文字，不顯示在網頁畫面中
         text = text.trimEnd() + "\n\n🔔【溫馨提醒】\n";
         text += "本清單僅供參考，實際文件請以各地區國稅局、稽徵所全功能服務櫃檯審核為準。如有疑問歡迎洽詢免付費專線：0800-000-321";
+
+        // 各稅核定資料開啟口語化開關時，將與視窗複製格式相同的說明附加在原始清單後方。
+        const plainLanguageToggle = document.getElementById("plainLanguageToggle");
+        if (currentSelectedItemKey === "tax_history" && plainLanguageToggle && plainLanguageToggle.checked) {
+            const plainLanguageData = getCurrentTaxHistoryPlainLanguage();
+            if (plainLanguageData && plainLanguageData.text) {
+                text = text.trimEnd() + "\n\n" + plainLanguageData.text;
+            }
+        }
 
         return text;
     }
@@ -4197,22 +4149,6 @@ function generateFormattedText() {
     // 各稅核定資料：口語化敘述試作
     // 只轉換目前畫面已產生的文件與備註，不改動原始資料及正式清單。
     // =========================================================
-    let currentTaxHistoryPlainLanguageText = "";
-    let plainLanguageReturnFocus = null;
-    let plainLanguagePreviousBodyOverflow = "";
-
-    function updateTaxHistoryPlainLanguageButton() {
-        const button = document.getElementById("plainLanguageBtn");
-        if (!button) return;
-        const taxTypeSelect = document.getElementById("taxTypeSelect");
-        const identitySelect = document.getElementById("identitySelect");
-        const isTaxHistory = currentSelectedItemKey === "tax_history";
-        const isReady = Boolean(isTaxHistory && taxTypeSelect && taxTypeSelect.value && identitySelect && identitySelect.value);
-        button.classList.toggle("hidden", !isTaxHistory);
-        button.disabled = !isReady;
-        button.title = isReady ? "依目前選擇的稅別及申請人身分產生口語化說明" : "請先選擇業別及申請人身分";
-    }
-
     function simplifyTaxHistoryDocument(rawText) {
         let text = String(rawText || "")
             .replace(/\u00a0/g, " ")
@@ -4221,136 +4157,158 @@ function generateFormattedText() {
             .trim();
         if (!text) return "";
 
-        // 一般個人、贈與人及繼承人的身分證件。
+        // 個人身分證明文件：直接說明要帶什麼，不重複使用公文式名稱。
         if (text === "申請人身分證正本") {
-            return "請帶申請人本人的身分證正本。";
+            return "請帶申請人的身分證正本。";
         }
-        const roleIdMatch = text.match(/^申請人（(繼承人|贈與人)）身分證正本(.*)$/);
-        if (roleIdMatch) {
+        const roleIdMatch = text.match(/^申請人（(繼承人|贈與人|負責人)）身分證正本(.*)$/);
+        if (roleIdMatch && !/(營利事業印章|機關團體印章)/.test(roleIdMatch[2] || "")) {
             const roleName = roleIdMatch[1];
             const suffix = roleIdMatch[2] || "";
             if (suffix.includes("正反面影本")) {
-                return `請帶${roleName}本人的身分證正本；若提供影本，請附正反兩面及印章。`;
+                return `請帶${roleName}的身分證正本；若提供影本，請附正反兩面及印章。`;
             }
-            return `請帶${roleName}本人的身分證正本。`;
+            return `請帶${roleName}的身分證正本。`;
         }
         if (text.startsWith("申請人之法定代理人（父母雙方）或監護人身分證正本")) {
             if (text.includes("如由法定代理人之一方")) {
-                return "請由申請人的父母雙方或監護人提供身分證正本。如果只有父母其中一方到場代為查詢，還要附上另一方的授權書、委任書或同意書；未到場者可提供身分證正反兩面影本及印章。";
+                return "請帶父母雙方或監護人的身分證正本。若只有父母一方到場，請附另一方的授權書、委任書或同意書；未到場者可提供身分證正反面影本及印章。";
             }
             if (text.includes("正反面影本")) {
-                return "請由申請人的父母雙方或監護人提供身分證正本；若由代理人代辦，請另備身分證正反兩面影本及印章。";
+                return "請帶父母雙方或監護人的身分證正本；如由代理人代辦，另附身分證正反面影本及印章。";
             }
-            return "請由申請人的父母雙方或監護人提供身分證正本。";
+            return "請帶父母雙方或監護人的身分證正本。";
+        }
+        if (text.startsWith("申請人（負責人）身分證正本或正反面影本、營利事業印章及負責人印章")) {
+            return "請帶負責人的身分證正本；若提供影本，請附正反兩面，並帶營利事業章及負責人章。";
+        }
+        if (text.startsWith("申請人（負責人）身分證正本或正反面影本、機關團體印章及負責人印章")) {
+            return "請帶負責人的身分證正本；若提供影本，請附正反兩面，並帶機關團體章及負責人章。";
+        }
+        if (text.startsWith("申請人（負責人）身分證正本、營利事業印章及負責人印章")) {
+            return "請帶負責人的身分證正本，並帶營利事業章及負責人章。";
+        }
+        if (text.startsWith("申請人（負責人）身分證正本、機關團體印章及負責人印章")) {
+            return "請帶負責人的身分證正本，並帶機關團體章及負責人章。";
+        }
+        if (text.startsWith("申請人身分證正本或正反面影本及印章")) {
+            return "請帶申請人的身分證正本；若提供影本，請附正反兩面及印章。";
+        }
+        if (text.startsWith("申請人身分證正本、正反面影本及印章")) {
+            return "請帶申請人身分證正本、正反面影本及印章。";
+        }
+        if (text.startsWith("申請人身分證正本、正反面影本")) {
+            return "請帶申請人身分證正本及正反面影本。";
+        }
+        if (text.startsWith("監護人之身分證正本或正反面影本加印章")) {
+            return "請帶監護人的身分證正本；如提供影本，請附正反兩面並加蓋印章。";
+        }
+        if (text.startsWith("法定代理人（或監護人）身分證正本")) {
+            return "請帶法定代理人或監護人的身分證正本及印章；未到場者可附身分證正反面影本。";
+        }
+        if (text.startsWith("申請人（負責人）身分證正本或正反面影本、公寓大廈管理委員會及負責人印章")) {
+            return "請帶負責人身分證正本；如提供影本，請附正反兩面，並帶管理委員會及負責人印章。";
+        }
+        if (text.startsWith("申請人（負責人）身分證正本、公寓大廈管理委員會及負責人印章")) {
+            return "請帶負責人身分證正本，以及管理委員會和負責人印章。";
+        }
+        if (text.startsWith("納稅義務人（繼承人）身分證正本")) {
+            return "請帶繼承人的身分證正本。";
+        }
+        if (text.startsWith("代理人身分證正本")) {
+            return "請帶代辦人的身分證正本。";
+        }
+        if (text.startsWith("由監護人出具之委任書或授權書正本")) {
+            return "如果由監護人代辦，請準備監護人出具的委任書或授權書正本。";
+        }
+        if (text.startsWith("由法定代理人共同或監護人委任第三人代理時")) {
+            return "如果由他人代辦，請準備共同授權書或委任書，並由父母雙方或監護人簽章。";
+        }
+        if (text.startsWith("委任書或授權書正本")) {
+            if (text.includes("駐外機關簽證")) {
+                return "如果由他人代辦，請準備委任書或授權書正本；在國外辦理委託者，還須經我國駐外機構驗證，並附中文譯本。";
+            }
+            if (text.includes("大陸地區公證處")) {
+                return "如果由他人代辦，請準備委任書或授權書正本；在大陸地區辦理委託者，還須附公證處證明，並經海基會驗證。";
+            }
+            return "如果由他人代辦，請準備委任書或授權書正本。";
+        }
+        if (text.startsWith("護照正本（有效期間內）")) {
+            return "請帶仍在有效期限內的護照正本。";
         }
 
-        // 公司／商號及機關團體文件：保留不同組織型態所需的正式文件種類。
-        text = text.replace(
-            "主管機關最新核准設立文件影本（需加蓋營利事業印章及負責人印章）",
-            "請準備主管機關最新核准設立文件的影本，並加蓋營利事業章及負責人章。"
-        );
-        text = text.replace(
-            "主管機關最新核准設立文件影本（需加蓋機關團體印章及負責人印章）",
-            "請準備主管機關最新核准設立文件的影本，並加蓋機關團體章及負責人章。"
-        );
-        text = text.replace(
-            "① 如為公司組織：檢附經濟部最新核准函影本+變更登記表影本",
-            "公司組織：請附經濟部最新核准函影本及變更登記表影本。"
-        );
-        text = text.replace(
-            "② 非公司組織(商業登記)：檢附所轄直轄市、縣(市)政府最新核准函影本+商業登記抄本影本",
-            "商業登記的商號：請附所在地縣市政府最新核准函影本及商業登記抄本影本。"
-        );
-        text = text.replace(
-            "法人登記證 / 立案證書 / 開業執照 / 執業執照影本",
-            "請依單位性質提供法人登記證、立案證書、開業執照或執業執照影本。"
-        );
-        text = text.replace("主管機關核准設立文件影本", "主管機關核准設立文件的影本");
-        if (text === "主管機關核准設立文件的影本") {
-            text = "請準備主管機關核准設立文件的影本。";
+        // 營利事業及機關團體文件：保留公司、商號等不同組織所需文件。
+        if (text.startsWith("主管機關最新核准設立文件影本")) {
+            const isBusiness = text.includes("營利事業印章");
+            const isGroup = text.includes("機關團體印章");
+            let result = isGroup
+                ? "請提供主管機關最新核准設立文件影本，並蓋機關團體章及負責人章。"
+                : isBusiness
+                    ? "請提供主管機關最新核准設立文件影本，並蓋營利事業章及負責人章。"
+                    : "請提供主管機關最新核准設立文件影本。";
+            if (text.includes("如為公司組織")) {
+                result += "公司另請提供經濟部最新核准函及變更登記表影本。";
+            }
+            if (text.includes("非公司組織") || text.includes("商業登記")) {
+                result += "商號另請提供所在地縣市政府最新核准函及商業登記抄本影本。";
+            }
+            return result;
+        }
+        if (text.startsWith("法人登記證 / 立案證書 / 開業執照 / 執業執照影本") || text.startsWith("法人登記證／立案證書／開業執照／執業執照影本")) {
+            return "請依單位性質，準備法人登記證、立案證書、開業執照或執業執照其中一種影本。";
+        }
+        if (text.startsWith("主管機關核准設立文件影本")) {
+            return "請提供主管機關核准設立文件影本。";
         }
 
-        // 身分證件、印章及代理人文件。
-        text = text.replace(
-            "申請人（負責人）身分證正本或正反面影本、營利事業印章及負責人印章",
-            "請準備負責人的身分證正本；若提供影本，請附正反兩面，並帶營利事業章及負責人章。"
-        );
-        text = text.replace(
-            "申請人（負責人）身分證正本或正反面影本及印章",
-            "請準備負責人的身分證正本；若提供影本，請附正反兩面，並帶負責人印章。"
-        );
-        text = text.replace(
-            "申請人（負責人）身分證正本、營利事業印章及負責人印章",
-            "請帶負責人的身分證正本，以及營利事業章和負責人章。"
-        );
-        text = text.replace(
-            "申請人（負責人）身分證正本、機關團體印章及負責人印章",
-            "請帶負責人的身分證正本，以及機關團體章和負責人章。"
-        );
-        text = text.replace("申請人身分證正本或正反面影本及印章", "請帶申請人的身分證正本；若提供影本，請附正反兩面及印章。");
-        text = text.replace("申請人身分證正本、正反面影本及印章", "請帶申請人的身分證正本、正反兩面影本及印章。");
-        text = text.replace("申請人身分證正本、正反面影本", "請帶申請人的身分證正本及正反兩面影本。");
-        text = text.replace("代理人身分證正本", "代辦人的身分證正本");
-        text = text.replace("委任書或授權書正本", "如果由他人代辦，請準備委任書或授權書正本");
-        text = text.replace("納稅義務人（繼承人）身分證正本", "請帶繼承人的身分證正本");
-        text = text.replace("護照正本（有效期間內）", "請帶仍在有效期限內的護照正本");
-        text = text.replace(
-            "護照正本/內政部移民署核發之居留證正本（※有效期間內）",
-            "請帶有效護照正本，或移民署核發且仍在有效期限內的居留證正本。"
-        );
-        text = text.replace(
-            "內政部移民署核發之臺灣地區入出境許可證/居留證正本（※有效期間內）",
-            "請帶移民署核發且仍在有效期限內的臺灣地區入出境許可證或居留證正本。"
-        );
-        text = text.replace(
-            "內政部移民署核發之臺灣地區入出境許可證或居留證正本（※有效期間內）",
-            "請帶移民署核發且仍在有效期限內的臺灣地區入出境許可證或居留證正本。"
-        );
-        text = text.replace(
-            "經內政部移民署核發之臺灣地區入出境許可證或居留證正本（※有效期間內）",
-            "請帶移民署核發且仍在有效期限內的臺灣地區入出境許可證或居留證正本。"
-        );
+        // 護照、居留證及大陸地區身分證明文件。
+        if (text.startsWith("護照正本/內政部移民署核發之居留證正本") || text.startsWith("護照正本／內政部移民署核發之居留證正本")) {
+            return "請帶有效期限內的護照正本，或移民署核發且仍在有效期限內的居留證正本。";
+        }
+        if (text.startsWith("內政部移民署核發之臺灣地區入出境許可證") || text.startsWith("經內政部移民署核發之臺灣地區入出境許可證")) {
+            return "請帶移民署核發且仍在有效期限內的臺灣地區入出境許可證或居留證正本。";
+        }
+        if (text.startsWith("大陸地區公證處出具之親屬關係證明文件")) {
+            return "請提供大陸地區公證處開立，並經海基會驗證的親屬關係證明；如繼承開始已超過3年，還要附上向被繼承人住所地法院表示繼承並經備查的文件。";
+        }
+        if (text.startsWith("自繼承之日起3年內")) {
+            return "繼承開始後3年內，大陸籍配偶可使用載有依親事由及本國配偶姓名的居留證，申請查詢已故配偶的財產、所得及贈與資料。";
+        }
 
-        // 遺產稅／贈與稅：將常見法律用語改成容易理解的說法，保留資格條件。
+        // 遺產、贈與及未成年人案件常見文件。
         if (text.startsWith("被繼承人死亡除戶資料")) {
-            return "請提供已故親人的死亡資料，例如死亡診斷證明書，或載有死亡日期的戶口名簿影本。若已辦妥死亡登記，就不用再附除戶相關資料。手邊若已有相關文件影本，也可以一併帶來，方便櫃檯查驗。";
+            return "請提供已故親人的死亡資料，例如死亡診斷證明書，或載有死亡日期的戶口名簿影本。已辦妥死亡登記者，可免附除戶資料。";
         }
-        if (text.startsWith("與被繼承人親屬關係證明文件（國外出具")) {
-            return "請提供能證明您與已故親人關係的文件。如果文件是在國外開立，須經我國駐外機構驗證，並附上中文譯本。";
+        if (text.startsWith("與被繼承人親屬關係證明文件（國外出具") || text.startsWith("與被繼承人親屬關係證明文件(國外出具")) {
+            return "請提供能證明您與已故親人關係的文件；若在國外開立，須經我國駐外機構驗證，並附中文譯本。";
         }
         if (text.startsWith("與被繼承人親屬關係證明文件")) {
             return "請提供能證明您與已故親人關係的文件。";
         }
         if (text.startsWith("如非配偶或民法第1138條第一順位繼承人")) {
-            return "如果您不是已故者的配偶或第一順位繼承人（例如子女、孫子女），還要另外提供您與已故者的關係證明，以及蓋有申請人印章的繼承系統表正本。";
-        }
-        if (text.startsWith("大陸地區公證處出具之親屬關係證明文件")) {
-            return "請提供大陸地區公證處開立的親屬關係證明，並經海基會驗證。如果從繼承開始算起已超過3年，還要附上向已故者住所地法院表示繼承、並經法院備查的文件。";
-        }
-        if (text.startsWith("自繼承之日起3年內")) {
-            return "大陸籍配偶在繼承開始後3年內，可使用載有依親事由及本國配偶姓名的居留證，申請查詢已故本國配偶的財產、所得及贈與資料。";
+            return "若您不是已故者的配偶或第一順位繼承人，請再附上親屬關係證明及蓋有申請人印章的繼承系統表正本。";
         }
         if (text.startsWith("需檢附被繼承人(即贈與人)死亡除戶資料")) {
-            return "請附上已故贈與人的死亡資料，例如死亡診斷證明書，或載有死亡日期的戶口名簿影本。如果您不是贈與人的配偶或第一順位繼承人，還要附上蓋有申請人印章的繼承系統表。";
+            return "請提供已故贈與人的死亡資料，例如死亡診斷證明書，或有記載死亡日期的戶口名簿影本。若您不是贈與人的配偶或第一順位繼承人，還要附上蓋有申請人印章的繼承系統表。";
         }
         if (text.startsWith("附有詳細記事戶口名簿 或 詳細記事戶籍謄本")) {
             const extra = text.split("\n").slice(1).map(simplifyTaxHistoryMinorNote).filter(Boolean);
-            return "請準備有詳細記事的戶口名簿或詳細記事的戶籍謄本。" + (extra.length ? "\n" + extra.join("\n") : "");
+            return "請提供有詳細記事的戶口名簿或戶籍謄本。" + (extra.length ? "\n" + extra.join("\n") : "");
         }
         if (text.startsWith("繳納應繼分之繳款書收據影本")) {
-            return "請附上已繳納應繼分的繳款書收據影本。";
+            return "請附上已繳納應繼分的收據影本。";
         }
         if (text.startsWith("相關文件") && text.includes("大陸地區公證處")) {
-            return "請準備大陸地區公證處開立的相關證明，並依規定完成海基會驗證。";
+            return "請提供大陸地區公證處開立的相關證明，並依規定完成海基會驗證。";
         }
 
-        // 未特別設定的文字只做輕度白話整理，不刪除文件名稱、數量或期限。
+        // 其他文件只調整語氣，不省略文件種類、份數或期限。
         text = text.replace(/正反面影本/g, "正反兩面影本");
-        text = text.replace(/影本/g, "影本");
-        text = text.replace(/檢附/g, "附上");
         text = text.replace(/應檢附/g, "需要附上");
+        text = text.replace(/檢附/g, "附上");
         text = text.replace(/如為/g, "如果是");
         text = text.replace(/（※有效期間內）/g, "（請確認仍在有效期限內）");
+        text = text.replace(/\s*\/\s*/g, "或");
         text = text.replace(/\s*\+\s*/g, "及");
         return text;
     }
@@ -4360,16 +4318,16 @@ function generateFormattedText() {
         if (!text) return "";
         text = text.replace(/^\*\s*/, "補充：");
         if (text.startsWith("① 倘父母離婚者")) {
-            return "① 父母離婚時：由依法行使親權的一方代為申請，請附父母協議書、法院判決書，或載有監護人資料的戶口名簿等證明；通常可免附另一方的授權書、委任書或同意書。但若父母約定共同監護，仍須由父母雙方共同簽章。";
+            return "① 父母離婚時：由行使親權的一方申請，請附父母協議書、法院判決書或載有監護人資料的戶口名簿。若雙方共同監護，父母須共同簽章。";
         }
         if (text.startsWith("② 因離婚而約定子女由一方監護")) {
-            return "② 若原本約定由父母其中一方監護，但該監護人已死亡，另一方代為申請時，請附父母協議書、法院判決書或載有監護人資料的戶口名簿等證明，以及原監護人的死亡診斷證明或載有死亡日期的戶口名簿；符合此情況可免附授權書。";
+            return "② 原監護人已死亡時：由另一方申請，請附父母協議書、法院判決書或載有監護人資料的戶口名簿，以及原監護人的死亡證明。";
         }
         if (text.startsWith("③父母均不能行使或死亡時")) {
-            return "③ 父母都無法行使親權或已死亡時，由依法順位的法定監護人，或法院指定的監護人代為申請，並附相關證明，例如法院裁定書及確定證明書。";
+            return "③ 父母都無法行使親權或已死亡時，請由法定順位或法院指定的監護人申請，並附監護證明文件。";
         }
         if (text.startsWith("補充：依家事事件法第169條第1項規定")) {
-            return "補充：依原備註，法院選定的監護人檢附民事裁定書即可辦理，不必另外附確定證明書。";
+            return "補充：法院選定的監護人附民事裁定書即可，不必另附確定證明書。";
         }
         return text;
     }
@@ -4378,149 +4336,192 @@ function generateFormattedText() {
         let text = String(rawText || "").trim().replace(/^※\s*/, "");
         if (!text) return "";
         if (text.includes("申請人應為贈與人")) {
-            return "這項查詢原則上要由贈與人提出申請；如果由受贈人代為申請，請依代理辦理規定準備相關文件。";
+            return "這項查詢原則上由贈與人申請；受贈人代辦時，請依代理規定備妥文件。";
         }
         if (text.includes("如代理人所提示之申請人身分證明文件為影本")) {
-            return "如果代辦人提供的是申請人身分證明文件影本，請由申請人或代理人具結確認「與正本相符，如有不符願負法律責任」。";
+            return "若提供身分證明文件影本，請由申請人或代理人簽具切結，確認影本與正本相符。";
         }
         if (text.includes("所提示之申請人身分證明文件為影本")) {
-            return "如果提供的是身分證明文件影本，請由申請人或代理人具結確認「與正本相符，如有不符願負法律責任」。";
+            return "若提供身分證明文件影本，請由申請人或代理人簽具切結，確認影本與正本相符。";
         }
         if (text.includes("查詢綜合所得稅核定資料時，申請人需為納稅義務人本人")) {
-            return "查詢綜合所得稅核定資料，原則上由納稅義務人本人申請；如果由配偶或受扶養親屬代為辦理，仍須附上委任書或授權書。";
+            return "綜合所得稅核定資料原則上由納稅義務人本人申請；配偶或受扶養親屬代辦時，請附委任書或授權書。";
         }
         if (text.includes("核定資料清單不得據以申請復查")) {
-            return "這份核定資料清單是供查詢參考使用，不能拿來申請復查。";
+            return "這份核定資料清單僅供查詢參考，不能用來申請復查。";
         }
         if (text.includes("營業稅核定資料僅能跨轄區")) {
-            return "營業稅核定資料只能在跨轄區服務範圍內辦理。";
+            return "營業稅核定資料限跨轄區辦理。";
         }
-        return simplifyTaxHistoryDocument(text).replace(/^請準備/, "請留意，請準備");
+        return simplifyTaxHistoryDocument(text).replace(/^請準備/, "請");
     }
 
     function getCurrentTaxHistoryPlainLanguage() {
         const taxTypeSelect = document.getElementById("taxTypeSelect");
         const identitySelect = document.getElementById("identitySelect");
-        const agentCheckbox = document.getElementById("isAgent");
         if (currentSelectedItemKey !== "tax_history" || !taxTypeSelect || !taxTypeSelect.value || !identitySelect || !identitySelect.value) {
             return null;
         }
 
         const taxTypeLabel = taxTypeSelect.options[taxTypeSelect.selectedIndex]?.textContent || "各稅核定資料";
         const taxTypeName = taxTypeLabel.replace(/^\s*\d+\.\s*/, "").trim();
-        const identityName = identitySelect.options[identitySelect.selectedIndex]?.textContent || "目前選擇的申請人";
-        const isAgent = Boolean(agentCheckbox && agentCheckbox.checked);
+        const identityLabel = identitySelect.options[identitySelect.selectedIndex]?.textContent || "";
+        const identityName = identityLabel.replace(/^\s*\d+\.\s*/, "").trim();
+        const isAgent = Boolean(document.getElementById("isAgent")?.checked);
+        const agentStatus = isAgent ? "有（由他人代辦）" : "無（本人辦理）";
+
+        // 複製／列印的口語化段落沿用原清單欄位架構：申請條件、書表、特別備註、注意事項。
+        const itemNumber = visibleItemNumbers.tax_history;
+        const queryItemTitle = `${itemNumber ? `${itemNumber}. ` : ""}${systemData.tax_history?.title || "各稅核定資料"}`;
+        const taxTypeScope = ["small_business_sales_tax", "business_tax"].includes(taxTypeSelect.value)
+            ? "跨轄區"
+            : (itemScopeLabels.tax_history || "");
+        const taxTypeDisplay = taxTypeScope ? `${taxTypeLabel}（${taxTypeScope}）` : taxTypeLabel;
 
         const docItems = Array.from(document.querySelectorAll("#docList li"))
             .map(li => simplifyTaxHistoryDocument(getTextWithLineBreaks(li.querySelector("span"))))
             .filter(Boolean);
 
-        const noteItems = [];
+        const specialNoteItems = [];
         const specialNotes = document.getElementById("specialNotes");
         if (specialNotes && !specialNotes.classList.contains("hidden")) {
             getTextWithLineBreaks(specialNotes).split(/\n+/).map(s => s.trim()).filter(Boolean).forEach(note => {
                 const spoken = simplifyTaxHistoryNote(note);
-                if (spoken && !noteItems.includes(spoken)) noteItems.push(spoken);
+                if (spoken && !specialNoteItems.includes(spoken)) specialNoteItems.push(spoken);
             });
         }
+
+        const noticeItems = [];
         const taxHistoryNotice = document.getElementById("taxHistoryNotice");
         if (taxHistoryNotice && !taxHistoryNotice.classList.contains("hidden")) {
             taxHistoryNotice.querySelectorAll("ul li").forEach(li => {
                 const spoken = simplifyTaxHistoryNote(li.textContent || "");
-                if (spoken && !noteItems.includes(spoken)) noteItems.push(spoken);
+                if (spoken && !noticeItems.includes(spoken)) noticeItems.push(spoken);
             });
         }
 
-        const intro = `您好，您這次要查詢的是「${taxTypeName}」。目前選擇的申請人類別是「${identityName}」。\n依照目前選擇的條件，請準備下列資料：` +
-            (isAgent ? "\n這次是由他人代理辦理，請一併備妥委任／授權文件及代理人的身分證明。" : "");
-
-        let text = `【口語化說明｜${taxTypeName}】\n\n${intro}\n\n【請準備的資料】\n`;
+        let text = `────────────────────────\n🗣️口語化說明\n\n`;
+        text += `📌 【申請項目與條件】\n`;
+        text += `• 查詢項目：${queryItemTitle}\n`;
+        text += `• 業別：${taxTypeDisplay}\n`;
+        text += `• 申請人身分：${identityName}\n`;
+        text += `• 是否委託代辦：${agentStatus}\n`;
+        text += `\n📋 【臨櫃洽辦應檢核／攜帶書表清單】\n`;
         if (docItems.length) {
-            text += docItems.map((item, index) => `${index + 1}. ${item}`).join("\n\n");
+            text += docItems.map((item, index) => `${index + 1}. ${item}`).join("\n");
         } else {
-            text += "目前沒有讀取到檢附文件，請先確認第三頁已完成選項。";
+            text += "目前沒有讀取到書表資料，請先確認已完成業別及申請人身分選擇。";
         }
-        if (noteItems.length) {
-            text += "\n\n【另外提醒】\n" + noteItems.map(note => `• ${note}`).join("\n");
+        if (specialNoteItems.length) {
+            text += "\n\n📝 【特別備註】\n" + specialNoteItems.map(note => `• ${note}`).join("\n");
         }
-        text += "\n\n以上是依目前選項整理的口語說明；實際應備文件仍請以第三頁原始清單及主管機關規定為準。";
-        return { taxTypeName, intro, docItems, noteItems, text };
+        if (noticeItems.length) {
+            text += "\n\n💡 【注意事項】\n" + noticeItems.map(note => `• ${note}`).join("\n");
+        }
+
+        return { taxTypeName, identityName, agentStatus, queryItemTitle, taxTypeDisplay, docItems, specialNoteItems, noticeItems, text };
     }
 
-    function openTaxHistoryPlainLanguage() {
+
+    function clearTaxHistoryInlinePlainLanguage() {
+        const docList = document.getElementById("docList");
+        if (docList) {
+            docList.classList.remove("tax-history-plain-language-active");
+            docList.querySelectorAll(".tax-history-inline-plain-language").forEach(node => node.remove());
+        }
+        ["plainLanguageSpecialNotesInline", "plainLanguageTaxHistoryNoticeInline"].forEach(id => {
+            document.getElementById(id)?.remove();
+        });
+    }
+
+    function appendTaxHistorySpokenGroupInside(targetId, groupId, items, extraClass = "") {
+        const target = document.getElementById(targetId);
+        if (!target || target.classList.contains("hidden") || !Array.isArray(items) || !items.length) return;
+        const group = document.createElement("div");
+        group.id = groupId;
+        group.className = `tax-history-inline-plain-language-group ${extraClass}`.trim();
+        items.forEach(item => {
+            const paragraph = document.createElement("p");
+            paragraph.textContent = `🗣️：${item}`;
+            group.appendChild(paragraph);
+        });
+        // 將口語化內容放在原本備註／注意事項窗格內，緊接正式文字之後。
+        target.appendChild(group);
+    }
+
+    function renderTaxHistoryInlinePlainLanguage() {
+        clearTaxHistoryInlinePlainLanguage();
+        const toggle = document.getElementById("plainLanguageToggle");
+        if (!toggle || !toggle.checked || currentSelectedItemKey !== "tax_history") return;
+
         const data = getCurrentTaxHistoryPlainLanguage();
-        if (!data) {
-            const status = document.getElementById("plainLanguageCopyStatus");
-            if (status) status.textContent = "請先選擇業別及申請人身分，再開啟口語化說明。";
+        if (!data) return;
+
+        const docList = document.getElementById("docList");
+        if (docList) {
+            const originalItems = Array.from(docList.querySelectorAll(":scope > li"));
+            originalItems.forEach((li, index) => {
+                const spokenText = data.docItems[index];
+                if (!spokenText) return;
+                const spoken = document.createElement("div");
+                spoken.className = "tax-history-inline-plain-language";
+                spoken.textContent = `🗣️：${spokenText}`;
+                li.appendChild(spoken);
+            });
+            docList.classList.add("tax-history-plain-language-active");
+        }
+
+        appendTaxHistorySpokenGroupInside(
+            "specialNotes",
+            "plainLanguageSpecialNotesInline",
+            data.specialNoteItems,
+            "special"
+        );
+        appendTaxHistorySpokenGroupInside(
+            "taxHistoryNotice",
+            "plainLanguageTaxHistoryNoticeInline",
+            data.noticeItems,
+            "notice"
+        );
+    }
+
+    function updateTaxHistoryPlainLanguageButton() {
+        const wrap = document.getElementById("plainLanguageToggleWrap");
+        const toggle = document.getElementById("plainLanguageToggle");
+        const taxTypeSelect = document.getElementById("taxTypeSelect");
+        const identitySelect = document.getElementById("identitySelect");
+        if (!wrap || !toggle) return;
+
+        const isTaxHistory = currentSelectedItemKey === "tax_history";
+        wrap.classList.toggle("hidden", !isTaxHistory);
+
+        const ready = isTaxHistory
+            && Boolean(taxTypeSelect && taxTypeSelect.value)
+            && Boolean(identitySelect && identitySelect.value)
+            && Boolean(document.querySelector("#docList > li"));
+
+        toggle.disabled = !ready;
+        if (!isTaxHistory || !ready) {
+            toggle.checked = false;
+            clearTaxHistoryInlinePlainLanguage();
             return;
         }
 
-        currentTaxHistoryPlainLanguageText = data.text;
-        document.getElementById("plainLanguageIntro").textContent = data.intro;
-
-        const docList = document.getElementById("plainLanguageDocs");
-        docList.innerHTML = "";
-        data.docItems.forEach(item => {
-            const li = document.createElement("li");
-            li.textContent = item;
-            docList.appendChild(li);
-        });
-
-        const notesWrap = document.getElementById("plainLanguageNotesWrap");
-        const notesList = document.getElementById("plainLanguageNotes");
-        notesList.innerHTML = "";
-        data.noteItems.forEach(item => {
-            const li = document.createElement("li");
-            li.textContent = item;
-            notesList.appendChild(li);
-        });
-        notesWrap.classList.toggle("hidden", data.noteItems.length === 0);
-
-        const status = document.getElementById("plainLanguageCopyStatus");
-        if (status) status.textContent = "";
-        plainLanguageReturnFocus = document.activeElement;
-        plainLanguagePreviousBodyOverflow = document.body.style.overflow;
-        document.body.style.overflow = "hidden";
-        document.getElementById("plainLanguageBackdrop").classList.remove("hidden");
-        document.getElementById("plainLanguageDialog").scrollTop = 0;
-        document.querySelector("#plainLanguageDialog .plain-language-close-x").focus();
+        // 重新選擇業別、申請人或代理狀態後，保留開關狀態並依新清單重繪。
+        if (toggle.checked) renderTaxHistoryInlinePlainLanguage();
     }
 
-    function closeTaxHistoryPlainLanguage() {
-        const backdrop = document.getElementById("plainLanguageBackdrop");
-        if (!backdrop || backdrop.classList.contains("hidden")) return;
-        backdrop.classList.add("hidden");
-        document.body.style.overflow = plainLanguagePreviousBodyOverflow;
-        if (plainLanguageReturnFocus && typeof plainLanguageReturnFocus.focus === "function") {
-            plainLanguageReturnFocus.focus();
-        }
-    }
-
-    async function copyTaxHistoryPlainLanguage() {
-        const status = document.getElementById("plainLanguageCopyStatus");
-        if (!currentTaxHistoryPlainLanguageText) {
-            if (status) status.textContent = "目前沒有可複製的內容。";
+    function toggleTaxHistoryPlainLanguage(enabled) {
+        const toggle = document.getElementById("plainLanguageToggle");
+        if (!toggle) return;
+        if (currentSelectedItemKey !== "tax_history" || toggle.disabled) {
+            toggle.checked = false;
+            clearTaxHistoryInlinePlainLanguage();
             return;
         }
-        try {
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-                await navigator.clipboard.writeText(currentTaxHistoryPlainLanguageText);
-            } else if (!legacyCopyText(currentTaxHistoryPlainLanguageText)) {
-                throw new Error("Clipboard API unavailable");
-            }
-            if (status) status.textContent = "已複製口語化內容。";
-        } catch (error) {
-            const copied = legacyCopyText(currentTaxHistoryPlainLanguageText);
-            if (status) status.textContent = copied ? "已複製口語化內容。" : "複製失敗，請手動選取文字。";
-        }
+        toggle.checked = Boolean(enabled);
+        renderTaxHistoryInlinePlainLanguage();
     }
-
-    document.addEventListener("keydown", function(event) {
-        const backdrop = document.getElementById("plainLanguageBackdrop");
-        if (event.key === "Escape" && backdrop && !backdrop.classList.contains("hidden")) {
-            closeTaxHistoryPlainLanguage();
-        }
-    });
 
     function handleCopyChecklistClick(event) {
         event.preventDefault();
@@ -4535,8 +4536,32 @@ function generateFormattedText() {
     }
 
     function printChecklist() {
-        // 直接沿用複製清單的文字來源，確保文字內容一致
-        const text = generateFormattedText();
+        // 直接沿用複製清單的文字來源，確保文字內容一致。
+        // 友善列印時，僅將口語化段落中的書表編號改為與原始清單相同的綠色勾選符號；
+        // 複製清單仍保留原本的編號格式，不影響畫面上的正式書表。
+        let text = generateFormattedText();
+        const oralMarker = "────────────────────────\n🗣️口語化說明";
+        const oralStart = text.lastIndexOf(oralMarker);
+        if (oralStart !== -1) {
+            const beforeOral = text.slice(0, oralStart);
+            let oralText = text.slice(oralStart);
+            const docHeading = "📋 【臨櫃洽辦應檢核／攜帶書表清單】";
+            const docStart = oralText.indexOf(docHeading);
+            if (docStart !== -1) {
+                const afterDocStart = docStart + docHeading.length;
+                const noteHeadingIndex = oralText.indexOf("\n📝 【特別備註】", afterDocStart);
+                const noticeHeadingIndex = oralText.indexOf("\n💡 【注意事項】", afterDocStart);
+                const nextSectionCandidates = [noteHeadingIndex, noticeHeadingIndex].filter(index => index !== -1);
+                const docEnd = nextSectionCandidates.length ? Math.min(...nextSectionCandidates) : oralText.length;
+                const docSection = oralText.slice(afterDocStart, docEnd);
+                const normalizedDocSection = docSection
+                    .split("\n")
+                    .map(line => line.replace(/^\s*\d+[.、．)]\s*/, "✔ "))
+                    .join("\n");
+                oralText = oralText.slice(0, afterDocStart) + normalizedDocSection + oralText.slice(docEnd);
+            }
+            text = beforeOral + oralText;
+        }
 
         // 取得目前畫面上的流程圖
         const infoImg = document.getElementById("infoImg");
@@ -4600,6 +4625,12 @@ function generateFormattedText() {
       white-space: pre-wrap;
       overflow-wrap: anywhere;
     }
+    /* 友善列印專用：系統標題及口語化段落標題放大一級，複製文字不受影響 */
+    .print-main-title,
+    .print-plain-language-title {
+      font-size: 14pt;
+      font-weight: 700;
+    }
     .print-image-wrapper {
       margin-top: 18px;
       text-align: center;
@@ -4633,7 +4664,26 @@ function generateFormattedText() {
 </html>`);
         printWindow.document.close();
 
-        printWindow.document.getElementById("printContent").textContent = text;
+        // 僅在友善列印時放大標題；剪貼簿複製仍維持原本純文字格式。
+        const escapePrintHtml = (value) => String(value)
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#39;");
+
+        const formattedPrintHtml = text.split("\n").map((line) => {
+            const safeLine = escapePrintHtml(line);
+            if (/^【國稅(?:查詢|申辦|其他)作業系統】$/.test(line)) {
+                return `<span class="print-main-title">${safeLine}</span>`;
+            }
+            if (line === "────────────────────────" || line === "🗣️口語化說明") {
+                return `<span class="print-plain-language-title">${safeLine}</span>`;
+            }
+            return safeLine;
+        }).join("\n");
+
+        printWindow.document.getElementById("printContent").innerHTML = formattedPrintHtml;
 
         const finishPrint = function () {
             printWindow.focus();
@@ -4788,12 +4838,388 @@ window.addEventListener('pageshow', (event) => {
     restoreStepFromHistory(history.state);
   }
 });
+  
+
+  // ==================== 全功能櫃檯累計使用統計（整合優化版） ====================
+  // 沿用 counterServiceUsage_v1，保留舊版已累積的項目次數及查無結果關鍵字。
+  // 新增：分類占比、各項作業明細、最近使用時間，以及 CSV 最後使用時間欄位。
+  const USAGE_STORAGE_KEY = 'counterServiceUsage_v1';
+  let lastRecordedNoResultQuery = '';
+
+  // 統計固定列出第二頁全部 24 項服務，含尚未使用的項目（次數為 0）。
+  // 排列順序依第二頁：查詢作業 9 項 → 申辦作業 3 項 → 核發書證 10 項 → 其他服務 2 項。
+  const USAGE_ITEM_DEFINITIONS = [
+    { key: 'tax_history', category: '查詢作業', title: '1. 各稅核定資料' },
+    { key: 'tax_arrears', category: '查詢作業', title: '2. 納稅欠稅及退稅資料查詢' },
+    { key: 'income_list', category: '查詢作業', title: '3. 個人綜合所得稅各類所得資料清單查詢' },
+    { key: 'property_list', category: '查詢作業', title: '4. 個人財產歸戶資料查詢' },
+    { key: 'deceased_data', category: '查詢作業', title: '5. 被繼承人財產、所得及贈與資料查詢' },
+    { key: 'creditor_data', category: '查詢作業', title: '6. 債權人查調債務人課稅資料查詢' },
+    { key: 'tax_status', category: '查詢作業', title: '7. 綜合所得稅稅籍查詢' },
+    { key: 'business_reg', category: '查詢作業', title: '8. 營業人暨扣繳單位稅籍查詢' },
+    { key: 'gift_tax', category: '查詢作業', title: '9. 全國贈與資料查詢' },
+
+    { key: 'estate_tax_extension', category: '申辦作業', title: '1. 遺產稅延期申報' },
+    { key: 'gift_tax_extension', category: '申辦作業', title: '2. 贈與稅延期申報' },
+    { key: 'withholding_setup', category: '申辦作業', title: '3. 扣繳單位設立、變更登記（統一編號編配）' },
+
+    { key: 'issuance_item1', category: '核發書證', title: '1. 各項稅款補發稅單' },
+    { key: 'issuance_item2', category: '核發書證', title: '2. 補發遺產稅不動產公同共有同意移轉證明書' },
+    { key: 'issuance_item3', category: '核發書證', title: '3. 儲蓄免扣稅納稅證明' },
+    { key: 'issuance_item4', category: '核發書證', title: '4. 中 (英) 文綜合所得稅納稅證明書' },
+    { key: 'issuance_item5', category: '核發書證', title: '5. 核發違章欠稅查復表' },
+    { key: 'issuance_item6', category: '核發書證', title: '6. 核發扣繳稅繳納證明' },
+    { key: 'issuance_item7', category: '核發書證', title: '7. 補發遺產稅證明書' },
+    { key: 'issuance_item8', category: '核發書證', title: '8. 補發贈與稅證明書' },
+    { key: 'issuance_item9', category: '核發書證', title: '9. 核發繳稅證明' },
+    { key: 'issuance_item10', category: '核發書證', title: '10. 核發中、英文個人房屋土地交易所所得稅繳納證明書' },
+
+    { key: 'instant_notify', category: '其他服務項目', title: '1. 查調即時通知' },
+    { key: 'other_proxy_restriction', category: '其他服務項目', title: '2. 限制他人代理本人查調所得、財產資料' }
+  ];
+
+  const USAGE_CATEGORY_ORDER = [
+    { name: '查詢作業', itemCount: 9 },
+    { name: '申辦作業', itemCount: 3 },
+    { name: '核發書證', itemCount: 10 },
+    { name: '其他服務項目', itemCount: 2 }
+  ];
+
+  function readUsageData() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(USAGE_STORAGE_KEY) || '{}');
+      return saved && typeof saved === 'object' && !Array.isArray(saved) ? saved : {};
+    } catch (error) {
+      console.warn('讀取使用統計資料失敗：', error);
+      return {};
+    }
+  }
+
+  function getUsageCategory(key) {
+    const definition = USAGE_ITEM_DEFINITIONS.find(item => item.key === key);
+    return definition ? definition.category : '其他';
+  }
+
+  function getUsageLocalDate() {
+    const now = new Date();
+    const year = now.getFullYear();
+    const month = String(now.getMonth() + 1).padStart(2, '0');
+    const day = String(now.getDate()).padStart(2, '0');
+    return `${year}-${month}-${day}`;
+  }
+
+  // 統一使用西元年 YYYY-MM-DD HH:mm:ss，避免 Excel 將 zh-TW 的民國年／上午下午格式顯示成亂碼。
+  function formatUsageDateTime(timestamp) {
+    const date = new Date(Number(timestamp));
+    if (!Number.isFinite(date.getTime())) return '';
+    const pad = value => String(value).padStart(2, '0');
+    return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())} ${pad(date.getHours())}:${pad(date.getMinutes())}:${pad(date.getSeconds())}`;
+  }
+
+  function getUsageTimeInfo() {
+    const now = new Date();
+    return {
+      display: formatUsageDateTime(now.getTime()),
+      timestamp: now.getTime()
+    };
+  }
+
+  function recordServiceUsage(key, title) {
+    if (!key) return;
+    const usage = readUsageData();
+    const item = usage[key] || { title: title, category: getUsageCategory(key), count: 0, lastUsed: '' };
+    const usedAt = getUsageTimeInfo();
+    item.title = title || item.title || key;
+    item.category = getUsageCategory(key);
+    item.count = (Number(item.count) || 0) + 1;
+    item.lastUsed = usedAt.display;
+    item.lastUsedAt = usedAt.timestamp;
+    usage[key] = item;
+    try {
+      localStorage.setItem(USAGE_STORAGE_KEY, JSON.stringify(usage));
+      refreshUsageSummary();
+    } catch (error) {
+      console.warn('無法儲存使用次數，請確認瀏覽器是否允許本機網站資料。', error);
+    }
+  }
+
+  // 查無結果關鍵字：在按 Enter 或離開搜尋欄位時記錄，避免每輸入一個字就計次。
+  function recordNoResultSearch(rawQuery) {
+    const query = String(rawQuery || '').trim().replace(/\s+/g, ' ');
+    if (query.length < 2) return;
+    const normalized = typeof normalizeSearchText === 'function'
+      ? normalizeSearchText(query)
+      : query.toLowerCase();
+    if (!normalized || normalized === lastRecordedNoResultQuery) return;
+    lastRecordedNoResultQuery = normalized;
+
+    const usage = readUsageData();
+    if (!usage.__noResultSearches || typeof usage.__noResultSearches !== 'object' || Array.isArray(usage.__noResultSearches)) {
+      usage.__noResultSearches = {};
+    }
+    const searches = usage.__noResultSearches;
+    const item = searches[normalized] || { keyword: query, count: 0, lastUsed: '' };
+    const usedAt = getUsageTimeInfo();
+    item.keyword = query;
+    item.count = (Number(item.count) || 0) + 1;
+    item.lastUsed = usedAt.display;
+    item.lastUsedAt = usedAt.timestamp;
+    searches[normalized] = item;
+    try {
+      localStorage.setItem(USAGE_STORAGE_KEY, JSON.stringify(usage));
+      refreshUsageSummary();
+    } catch (error) {
+      console.warn('無法儲存查無結果關鍵字。', error);
+    }
+  }
+
+  function getAllUsageRows() {
+    const usage = readUsageData();
+    return USAGE_ITEM_DEFINITIONS.map(definition => {
+      const savedItem = usage[definition.key] || {};
+      return {
+        key: definition.key,
+        category: definition.category,
+        title: definition.title,
+        count: Number(savedItem.count) || 0,
+        lastUsed: Number(savedItem.lastUsedAt) > 0
+          ? formatUsageDateTime(savedItem.lastUsedAt)
+          : (savedItem.lastUsed || ''),
+        lastUsedAt: Number(savedItem.lastUsedAt) || 0
+      };
+    });
+  }
+
+  function getNoResultKeywordRows() {
+    const usage = readUsageData();
+    const searches = usage.__noResultSearches && typeof usage.__noResultSearches === 'object' && !Array.isArray(usage.__noResultSearches)
+      ? usage.__noResultSearches
+      : {};
+    return Object.values(searches)
+      .map(item => ({
+        keyword: String(item.keyword || ''),
+        count: Number(item.count) || 0,
+        lastUsed: Number(item.lastUsedAt) > 0
+          ? formatUsageDateTime(item.lastUsedAt)
+          : (item.lastUsed || ''),
+        lastUsedAt: Number(item.lastUsedAt) || 0
+      }))
+      .filter(item => item.keyword)
+      .sort((a, b) => b.count - a.count || a.keyword.localeCompare(b.keyword, 'zh-TW'));
+  }
+
+  function escapeUsageHtml(value) {
+    return String(value ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function getUsageTimestamp(row) {
+    if (Number(row && row.lastUsedAt) > 0) return Number(row.lastUsedAt);
+    if (row && row.lastUsed) {
+      const parsed = Date.parse(row.lastUsed);
+      return Number.isFinite(parsed) ? parsed : 0;
+    }
+    return 0;
+  }
+
+  function refreshUsageSummary() {
+    const rows = getAllUsageRows();
+    const noResultRows = getNoResultKeywordRows();
+    const itemTotal = rows.reduce((sum, row) => sum + row.count, 0);
+    const noResultTotal = noResultRows.reduce((sum, row) => sum + row.count, 0);
+    const totalEl = document.getElementById('usageTotalCount');
+    const noResultTotalEl = document.getElementById('noResultTotalCount');
+    const detailEl = document.getElementById('usageSummaryDetail');
+    const itemDetailEl = document.getElementById('usageItemDetail');
+    const lastUpdateEl = document.getElementById('usageLastUpdate');
+
+    if (totalEl) totalEl.textContent = itemTotal.toLocaleString('zh-TW');
+    if (noResultTotalEl) noResultTotalEl.textContent = noResultTotal.toLocaleString('zh-TW');
+
+    if (detailEl) {
+      const categoryHtml = USAGE_CATEGORY_ORDER.map(categoryInfo => {
+        const categoryRows = rows.filter(row => row.category === categoryInfo.name);
+        const count = categoryRows.reduce((sum, row) => sum + row.count, 0);
+        const percent = itemTotal ? Math.round(count / itemTotal * 100) : 0;
+        return `<div class="flex justify-between items-center gap-2 py-1.5"><span>${categoryInfo.name} <small class="text-slate-500 font-normal">(${categoryInfo.itemCount} 項)</small></span><span class="font-semibold">${count.toLocaleString('zh-TW')} 次 <small class="text-slate-500 font-normal">(${percent}%)</small></span></div>`;
+      }).join('');
+      const keywordHtml = noResultRows.length
+        ? `<div class="mt-2 pt-2 border-t border-slate-200"><strong class="block mb-1">查無結果關鍵字（前 5 名）</strong>${noResultRows.slice(0, 5).map(row => `<div class="flex justify-between gap-3 py-1"><span class="min-w-0 break-all">${escapeUsageHtml(row.keyword)}</span><strong class="flex-shrink-0">${row.count.toLocaleString('zh-TW')} 次</strong></div>`).join('')}</div>`
+        : '<div class="mt-2 pt-2 border-t border-slate-200 text-slate-500">尚無查無結果關鍵字</div>';
+      detailEl.innerHTML = categoryHtml + keywordHtml;
+    }
+
+    if (itemDetailEl) {
+      itemDetailEl.innerHTML = USAGE_CATEGORY_ORDER.map(categoryInfo => {
+        const categoryRows = rows.filter(row => row.category === categoryInfo.name);
+        const itemHtml = categoryRows.map(row => `
+          <div class="flex items-start justify-between gap-3 py-2 border-b border-slate-100 last:border-0">
+            <div class="min-w-0"><div class="font-medium leading-snug break-words">${escapeUsageHtml(row.title)}</div><div class="text-xs text-slate-400 mt-0.5">${row.lastUsed ? `最近使用：${escapeUsageHtml(row.lastUsed)}` : '尚未使用'}</div></div>
+            <div class="flex-shrink-0 text-right"><strong class="text-teal-800">${row.count.toLocaleString('zh-TW')}</strong><div class="text-xs text-slate-500">次</div></div>
+          </div>`).join('');
+        return `<section class="mb-2"><div class="sticky top-0 bg-slate-50 text-slate-700 font-bold px-2 py-1.5 rounded mb-1">${categoryInfo.name}（${categoryInfo.itemCount} 項）</div>${itemHtml}</section>`;
+      }).join('');
+    }
+
+    if (lastUpdateEl) {
+      const allRecords = [...rows, ...noResultRows];
+      const latestTimestamp = allRecords.reduce((latest, row) => Math.max(latest, getUsageTimestamp(row)), 0);
+      lastUpdateEl.textContent = latestTimestamp
+        ? `最近統計活動：${formatUsageDateTime(latestTimestamp)}`
+        : '目前尚無使用紀錄';
+    }
+  }
+
+  // RFC 4180 CSV：每格雙引號跳脫、CRLF 換行、UTF-8 BOM，支援 Excel 開啟繁體中文。
+  function downloadCsv(rows, filePrefix = '匯出資料') {
+    if (!Array.isArray(rows) || rows.length === 0) return;
+    const csvBody = rows
+      .map(row => row.map(cell => {
+        const text = cell === null || cell === undefined ? '' : String(cell);
+        return `"${text.replace(/"/g, '""')}"`;
+      }).join(','))
+      .join('\r\n');
+    // UTF-8 BOM 讓 Excel 能正確辨識繁體中文；CSV 欄位仍使用 RFC 4180 的逗號分隔。
+    const blob = new Blob(['\uFEFF' + csvBody], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `${filePrefix}_${getUsageLocalDate()}.csv`;
+    link.style.display = 'none';
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1500);
+  }
+
+  function exportUsageCsv() {
+    const serviceRows = getAllUsageRows();
+    const keywordRows = getNoResultKeywordRows();
+    const itemTotal = serviceRows.reduce((sum, row) => sum + row.count, 0);
+    const noResultTotal = keywordRows.reduce((sum, row) => sum + row.count, 0);
+
+    // 匯出摘要：全部作業總數、查無搜尋總次數、關鍵字筆數，以及各類作業小計。
+    const summaryRows = [
+      ['統計總覽', '全部作業項目總數（24項合計）', itemTotal, ''],
+      ['統計總覽', '查無結果搜尋總次數', noResultTotal, ''],
+      ['統計總覽', '查無結果關鍵字筆數', keywordRows.length, ''],
+      ...USAGE_CATEGORY_ORDER.map(categoryInfo => {
+        const categoryTotal = serviceRows
+          .filter(row => row.category === categoryInfo.name)
+          .reduce((sum, row) => sum + row.count, 0);
+        return ['作業類別小計', `${categoryInfo.name}（${categoryInfo.itemCount}項）`, categoryTotal, ''];
+      })
+    ];
+
+    // 明細固定依查詢 9 項、申辦 3 項、核發 10 項、其他 2 項排列；零次項目照樣列出。
+    const serviceDetailRows = serviceRows.map(row => [
+      `項目點擊－${row.category}`,
+      row.title,
+      row.count,
+      row.lastUsedAt > 0 ? formatUsageDateTime(row.lastUsedAt) : (row.lastUsed || '尚未使用')
+    ]);
+
+    // 查無結果的每個關鍵字均列出次數與最後使用時間；時間欄統一使用西元數字格式。
+    const keywordDetailRows = keywordRows.map(row => [
+      '查無結果關鍵字',
+      row.keyword,
+      row.count,
+      row.lastUsedAt > 0 ? formatUsageDateTime(row.lastUsedAt) : (row.lastUsed || '尚無紀錄')
+    ]);
+
+    const rows = [
+      ['統計類別', '項目或關鍵字', '累計次數／總數', '最後使用時間（西元年-月-日 時:分:秒）'],
+      ...summaryRows,
+      ['項目點擊明細', '以下依第二頁項目順序列出全部 24 項', '', ''],
+      ...serviceDetailRows,
+      ['查無結果搜尋明細', `查無結果搜尋總次數：${noResultTotal} 次；關鍵字共 ${keywordRows.length} 組`, '', ''],
+      ...keywordDetailRows
+    ];
+    downloadCsv(rows, '全功能櫃檯檢索統計');
+  }
+
+  function resetUsageData() {
+    if (!confirm('確定要清除本機累計使用次數及查無結果關鍵字嗎？清除後無法復原，建議先匯出統計檔。')) return;
+    try {
+      localStorage.removeItem(USAGE_STORAGE_KEY);
+      lastRecordedNoResultQuery = '';
+      refreshUsageSummary();
+      alert('本機統計資料已清除。');
+    } catch (error) {
+      console.warn('清除本機統計資料失敗：', error);
+      alert('清除統計資料失敗，請確認瀏覽器允許使用本機網站資料。');
+    }
+  }
+
+  function toggleUsagePanel() {
+    const panel = document.getElementById('usageStatsPanel');
+    if (!panel) return;
+    panel.classList.toggle('hidden');
+    refreshUsageSummary();
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    refreshUsageSummary();
+    const exportButton = document.getElementById('exportCsvBtn');
+    if (exportButton) exportButton.addEventListener('click', exportUsageCsv);
+
+    const searchInputForStats = document.getElementById('searchInput');
+    if (searchInputForStats) {
+      searchInputForStats.addEventListener('blur', () => {
+        if (Array.isArray(currentSearchMatches) && currentSearchMatches.length === 0) {
+          recordNoResultSearch(searchInputForStats.value);
+        }
+      });
+      searchInputForStats.addEventListener('input', () => {
+        if (!searchInputForStats.value.trim()) lastRecordedNoResultQuery = '';
+      });
+    }
+  });
+  // ================== 累計使用統計功能結束 ==================
+
   </script>
 
 
 <button type="button" id="backToTopBtn" aria-label="回到頁面頂端" title="回到頁面頂端" onclick="scrollToTop()" class="fixed right-5 bottom-6 z-50 bg-blue-600 hover:bg-blue-700 text-white w-12 h-12 rounded-full shadow-lg flex items-center justify-center transition-all duration-300 opacity-0 translate-y-4 pointer-events-none text-3xl font-bold">
   ↑
 </button>
+
+<!-- 使用次數統計浮動工具 -->
+<div style="position:fixed;left:16px;bottom:18px;z-index:60;">
+  <button type="button" onclick="toggleUsagePanel()" style="background:#0f766e;color:#fff;padding:11px 16px;border-radius:999px;box-shadow:0 4px 14px #0002;font-weight:700;">
+    📊 使用次數統計／匯出
+  </button>
+  <section id="usageStatsPanel" class="hidden" style="position:absolute;left:0;bottom:56px;width:min(380px,calc(100vw - 32px));max-height:min(78vh,680px);overflow-y:auto;background:#fff;border:1px solid #cbd5e1;border-radius:16px;padding:16px;box-shadow:0 10px 30px #0003;color:#1e293b;">
+    <div class="flex items-center justify-between mb-3">
+      <strong class="text-lg">累計使用統計</strong>
+      <button type="button" onclick="toggleUsagePanel()" aria-label="關閉統計面板" style="font-size:22px;line-height:1;">×</button>
+    </div>
+    <div class="rounded-xl bg-teal-50 p-3 mb-3">
+      <div class="text-sm text-teal-800">項目點擊總次數</div>
+      <div id="usageTotalCount" class="text-3xl font-extrabold text-teal-900">0</div>
+    </div>
+    <div class="rounded-xl bg-blue-50 p-3 mb-3">
+      <div class="text-sm text-blue-800">查無結果搜尋次數</div>
+      <div id="noResultTotalCount" class="text-2xl font-extrabold text-blue-900">0</div>
+    </div>
+    <div class="mb-3">
+      <div class="font-bold text-sm mb-1">各類作業使用情形</div>
+      <div id="usageSummaryDetail" class="text-sm divide-y divide-slate-100"></div>
+    </div>
+    <div class="border-t border-slate-200 pt-3 mt-3">
+      <div class="font-bold text-sm mb-2">各項作業累計次數（共 24 項，依清單順序）</div>
+      <div id="usageItemDetail" style="max-height:260px;overflow-y:auto;" class="text-sm pr-1"></div>
+    </div>
+    <div id="usageLastUpdate" class="text-xs text-slate-500 mt-3">目前尚無使用紀錄</div>
+    <button type="button" id="exportCsvBtn" style="width:100%;margin-top:12px;background:#2563eb;color:white;padding:10px;border-radius:9px;font-weight:700;">下載完整統計表（CSV／Excel 可開啟）</button>
+    <button type="button" onclick="resetUsageData()" style="width:100%;margin-top:8px;border:1px solid #fecaca;color:#b91c1c;padding:8px;border-radius:9px;">清除本機統計資料</button>
+    <p class="text-xs text-slate-500 mt-3 leading-relaxed">作業項目以「實際點選進入第三頁」計次；查無結果關鍵字於按 Enter 或離開搜尋欄位時記錄。資料保存在目前電腦／瀏覽器，不會自動跨裝置合併，建議定期匯出備份。</p>
+  </section>
+</div>
 
 </body>
 </html>
