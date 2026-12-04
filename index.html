@@ -2650,66 +2650,66 @@ withholding_setup: {
 
     // 完整的深層檢索資料庫
     const deepSearchDatabase = [
-      { path: "查詢作業 > 1. 各稅核定資料", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["各稅核定資料", "核定資料"], key: "tax_history", targetTaxType: "income_tax", targetIdentity: "indiv", isReady: true },
+      { path: "查詢作業 > 1. 各稅核定資料", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["各稅核定資料"], key: "tax_history", targetTaxType: "income_tax", targetIdentity: "indiv", isReady: true },
       { path: "查詢作業 > 2. 納稅欠稅及退稅資料查詢", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["納稅欠稅及退稅資料查詢"], key: "tax_arrears", targetIdentity: "indiv", isReady: true },
       { path: "查詢作業 > 3. 個人綜合所得稅各類所得資料清單查詢", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["個人綜合所得稅各類所得資料清單查詢", "所得清單"], key: "income_list", targetIdentity: "citizen", isReady: true },
-      { path: "查詢作業 > 4. 個人財產歸戶資料查詢", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["個人財產歸戶資料查詢", "財產歸戶"], key: "property_list", targetIdentity: "citizen", isReady: true },
+      { path: "查詢作業 > 4. 個人財產歸戶資料查詢", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["個人財產歸戶資料查詢"], key: "property_list", targetIdentity: "citizen", isReady: true },
       { path: "查詢作業 > 5. 被繼承人財產、所得及贈與資料查詢", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["被繼承人財產、所得及贈與資料查詢", "被繼承人資料"], key: "deceased_data", targetIdentity: "citizen", isReady: true },
-      { path: "查詢作業 > 6. 債權人查調債務人課稅資料查詢", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["債權人查調債務人課稅資料查詢", "債權人查調", "債權人（個人）"], key: "creditor_data", targetIdentity: "citizen", isReady: true },
+      { path: "查詢作業 > 6. 債權人查調債務人課稅資料查詢", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["債權人查調債務人課稅資料查詢", "債權人（個人）"], key: "creditor_data", targetIdentity: "citizen", isReady: true },
       { path: "查詢作業 > 7. 綜合所得稅稅籍查詢", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["綜合所得稅稅籍查詢", "綜所稅稅籍"], key: "tax_status", targetIdentity: "indiv", isReady: true },
       { path: "查詢作業 > 8. 營業人暨扣繳單位稅籍查詢", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["營業人暨扣繳單位稅籍查詢", "營業人稅籍查詢"], key: "business_reg", targetIdentity: "corp", isReady: true },
-      { path: "查詢作業 > 9. 全國贈與資料查詢", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["全國贈與資料查詢", "贈與資料查詢"], key: "gift_tax", targetIdentity: "local_citizen", isReady: true },
+      { path: "查詢作業 > 9. 全國贈與資料查詢", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["全國贈與資料查詢"], key: "gift_tax", targetIdentity: "local_citizen", isReady: true },
       { path: "申辦作業 > 1. 遺產稅延期申報", badgeText: "申辦作業", badgeClass: "bg-purple-100 text-purple-900", keywords: ["遺產稅延期申報"], key: "estate_tax_extension", targetIdentity: "citizen", isReady: true },
       { path: "申辦作業 > 2. 贈與稅延期申報", badgeText: "申辦作業", badgeClass: "bg-purple-100 text-purple-900", keywords: ["贈與稅延期申報"], key: "gift_tax_extension", targetIdentity: "local_citizen", isReady: true },
-      { path: "申辦作業 > 3. 扣繳單位設立、變更登記（統一編號編配）", badgeText: "申辦作業", badgeClass: "bg-purple-100 text-purple-900", keywords: ["扣繳單位設立、變更登記（統一編號編配）", "扣繳單位設立", "統一編號編配"], key: "withholding_setup", targetIdentity: "1", isReady: true },
-      { path: "核發書證 > 1. 各項稅款補發稅單", badgeText: "核發書證", badgeClass: "bg-teal-100 text-teal-800", keywords: ["各項稅款補發稅單", "補發稅單", "稅單"], key: "issuance_item1", targetIdentity: "local_citizen", isReady: true },
+      { path: "申辦作業 > 3. 扣繳單位設立、變更登記（統一編號編配）", badgeText: "申辦作業", badgeClass: "bg-purple-100 text-purple-900", keywords: ["扣繳單位設立、變更登記（統一編號編配）"], key: "withholding_setup", targetIdentity: "1", isReady: true },
+      { path: "核發書證 > 1. 各項稅款補發稅單", badgeText: "核發書證", badgeClass: "bg-teal-100 text-teal-800", keywords: ["各項稅款補發稅單"], key: "issuance_item1", targetIdentity: "local_citizen", isReady: true },
       { path: "核發書證 > 2. 補發遺產稅不動產公同共有同意移轉證明書", badgeText: "核發書證", badgeClass: "bg-teal-100 text-teal-800", keywords: [], key: "issuance_item2", targetIdentity: "citizen", isReady: true },
-      { path: "核發書證 > 3. 儲蓄免扣稅納稅證明", badgeText: "核發書證", badgeClass: "bg-teal-100 text-teal-800", keywords: ["儲蓄免扣證", "儲蓄免扣稅納稅證明", "免扣證"], key: "issuance_item3", targetIdentity: "local_citizen", isReady: true },
-      { path: "核發書證 > 4. 中(英)文綜合所得稅納稅證明書", badgeText: "核發書證", badgeClass: "bg-teal-100 text-teal-800", keywords: ["中 (英) 文綜合所得稅納稅證明書", "中英文綜所稅納稅證明書", "英文納稅證明", "綜所稅納稅證明"], key: "issuance_item4", targetIdentity: "local_citizen", isReady: true },
-      { path: "核發書證 > 5. 核發違章欠稅查復表", badgeText: "核發書證", badgeClass: "bg-teal-100 text-teal-800", keywords: ["核發違章欠稅查復表", "違章欠稅查復表", "欠稅查復"], key: "issuance_item5", targetIdentity: "local_citizen", isReady: true },
-      { path: "核發書證 > 6. 核發扣繳稅款繳納證明", badgeText: "核發書證", badgeClass: "bg-teal-100 text-teal-800", keywords: ["核發扣繳稅繳納證明", "扣繳稅繳納證明", "扣繳稅款繳納證明"], key: "issuance_item6", targetIdentity: "corp_biz", isReady: true },
-      { path: "核發書證 > 7. 補發遺產稅證明書", badgeText: "核發書證", badgeClass: "bg-teal-100 text-teal-800", keywords: ["補發遺產稅證明書", "遺產稅證明書", "遺產稅繳清證明", "遺產稅免稅證明"], key: "issuance_item7", targetIdentity: "local_citizen", isReady: true },
-      { path: "核發書證 > 8. 補發贈與稅證明書", badgeText: "核發書證", badgeClass: "bg-teal-100 text-teal-800", keywords: ["補發贈與稅證明書", "贈與稅證明書", "贈與稅繳清證明", "贈與稅免稅證明"], key: "issuance_item8", targetIdentity: "local_citizen", isReady: true },
-      { path: "核發書證 > 9. 核發繳稅證明", badgeText: "核發書證", badgeClass: "bg-teal-100 text-teal-800", keywords: ["核發繳稅證明", "繳稅證明", "納稅證明"], key: "issuance_item9", targetIdentity: "individual", isReady: true },
+      { path: "核發書證 > 3. 儲蓄免扣稅納稅證明", badgeText: "核發書證", badgeClass: "bg-teal-100 text-teal-800", keywords: ["儲蓄免扣證", "儲蓄免扣稅納稅證明"], key: "issuance_item3", targetIdentity: "local_citizen", isReady: true },
+      { path: "核發書證 > 4. 中(英)文綜合所得稅納稅證明書", badgeText: "核發書證", badgeClass: "bg-teal-100 text-teal-800", keywords: ["中 (英) 文綜合所得稅納稅證明書", "中英文綜所稅納稅證明書", "英文納稅證明"], key: "issuance_item4", targetIdentity: "local_citizen", isReady: true },
+      { path: "核發書證 > 5. 核發違章欠稅查復表", badgeText: "核發書證", badgeClass: "bg-teal-100 text-teal-800", keywords: ["核發違章欠稅查復表"], key: "issuance_item5", targetIdentity: "local_citizen", isReady: true },
+      { path: "核發書證 > 6. 核發扣繳稅款繳納證明", badgeText: "核發書證", badgeClass: "bg-teal-100 text-teal-800", keywords: ["核發扣繳稅繳納證明", "扣繳稅款繳納證明"], key: "issuance_item6", targetIdentity: "corp_biz", isReady: true },
+      { path: "核發書證 > 7. 補發遺產稅證明書", badgeText: "核發書證", badgeClass: "bg-teal-100 text-teal-800", keywords: ["補發遺產稅證明書", "遺產稅繳清證明", "遺產稅免稅證明"], key: "issuance_item7", targetIdentity: "local_citizen", isReady: true },
+      { path: "核發書證 > 8. 補發贈與稅證明書", badgeText: "核發書證", badgeClass: "bg-teal-100 text-teal-800", keywords: ["補發贈與稅證明書", "贈與稅繳清證明", "贈與稅免稅證明"], key: "issuance_item8", targetIdentity: "local_citizen", isReady: true },
+      { path: "核發書證 > 9. 核發繳稅證明", badgeText: "核發書證", badgeClass: "bg-teal-100 text-teal-800", keywords: ["核發繳稅證明", "納稅證明"], key: "issuance_item9", targetIdentity: "individual", isReady: true },
       { path: "核發書證 > 10. 核發中、英個人房屋土地交易所得稅納稅繳稅證明", badgeText: "核發書證", badgeClass: "bg-teal-100 text-teal-800", keywords: ["核發中、英文個人房屋土地交易所所得稅繳納證明書", "房地合一所得稅繳納證明書", "房屋土地交易所得稅", "房地合一繳稅證明"], key: "issuance_item10", targetIdentity: "taxpayer", isReady: true },
       { path: "其他作業 > 1. 查調即時通知", badgeText: "其他作業", badgeClass: "bg-other-100 text-other-800", keywords: ["查調即時通知"], key: "instant_notify", targetIdentity: "local", isReady: true },
       { path: "其他作業 > 2. 限制他人代理本人查調所得、財產資料", badgeText: "其他作業", badgeClass: "bg-other-100 text-other-800", keywords: ["限制他人代理本人查調所得、財產資料"], key: "other_proxy_restriction", targetIdentity: "self", isReady: true },
 
 
-      { path: "查詢作業 > 1. 各稅核定資料 > 1. 所得稅核定資料查詢", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["所得稅核定資料查詢", "所得稅核定"], key: "tax_history", targetTaxType: "income_tax", isReady: true },
+      { path: "查詢作業 > 1. 各稅核定資料 > 1. 所得稅核定資料查詢", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["所得稅核定資料查詢"], key: "tax_history", targetTaxType: "income_tax", isReady: true },
       { path: "查詢作業 > 1. 各稅核定資料 > 1. 所得稅核定資料查詢 > 國人", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["國人", "個人"], key: "tax_history", targetTaxType: "income_tax", targetIdentity: "indiv", isReady: true },
       { path: "查詢作業 > 1. 各稅核定資料 > 1. 所得稅核定資料查詢 > 營利事業", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["營利事業", "公司"], key: "tax_history", targetTaxType: "income_tax", targetIdentity: "corp_biz", isReady: true },
       { path: "查詢作業 > 1. 各稅核定資料 > 1. 所得稅核定資料查詢 > 機關團體", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["機關團體"], key: "tax_history", targetTaxType: "income_tax", targetIdentity: "corp_group", isReady: true },
-      { path: "查詢作業 > 1. 各稅核定資料 > 2. 遺產稅核定資料查詢", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["遺產稅核定資料查詢", "遺產稅核定"], key: "tax_history", targetTaxType: "estate_tax", isReady: true },
+      { path: "查詢作業 > 1. 各稅核定資料 > 2. 遺產稅核定資料查詢", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["遺產稅核定資料查詢"], key: "tax_history", targetTaxType: "estate_tax", isReady: true },
       { path: "查詢作業 > 1. 各稅核定資料 > 2. 遺產稅核定資料查詢 > 繼承人（滿18歲之個人）", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["繼承人", "滿18歲", "個人"], key: "tax_history", targetTaxType: "estate_tax", targetIdentity: "citizen", isReady: true },
       { path: "查詢作業 > 1. 各稅核定資料 > 2. 遺產稅核定資料查詢 > 繼承人（大陸地區人民）", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["繼承人", "大陸地區人民", "大陸人士"], key: "tax_history", targetTaxType: "estate_tax", targetIdentity: "mainland", isReady: true },
       { path: "查詢作業 > 1. 各稅核定資料 > 2. 遺產稅核定資料查詢 > 繼承人（大陸籍配偶）", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["繼承人", "大陸籍配偶", "大陸配偶"], key: "tax_history", targetTaxType: "estate_tax", targetIdentity: "mainland_spouse", isReady: true },
       { path: "查詢作業 > 1. 各稅核定資料 > 2. 遺產稅核定資料查詢 > 繼承人（外籍人士）", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["繼承人", "外籍人士", "外國人"], key: "tax_history", targetTaxType: "estate_tax", targetIdentity: "foreign", isReady: true },
       { path: "查詢作業 > 1. 各稅核定資料 > 2. 遺產稅核定資料查詢 > 繼承人（未成年人）", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["繼承人", "未成年人", "法定代理人", "監護人"], key: "tax_history", targetTaxType: "estate_tax", targetIdentity: "minor", isReady: true },
       { path: "查詢作業 > 1. 各稅核定資料 > 2. 遺產稅核定資料查詢 > 死亡診斷證明書、載有死亡日期之戶口名簿", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["死亡診斷證明書", "死亡證明", "載有死亡日期之戶口名簿"], key: "tax_history", targetTaxType: "estate_tax", targetIdentity: "citizen", isReady: true },
-      { path: "查詢作業 > 1. 各稅核定資料 > 2. 遺產稅核定資料查詢 > 親屬關係證明文件", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["親屬關係證明文件", "親屬關係證明"], key: "tax_history", targetTaxType: "estate_tax", targetIdentity: "citizen", isReady: true },
+      { path: "查詢作業 > 1. 各稅核定資料 > 2. 遺產稅核定資料查詢 > 親屬關係證明文件", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["親屬關係證明文件"], key: "tax_history", targetTaxType: "estate_tax", targetIdentity: "citizen", isReady: true },
       { path: "查詢作業 > 1. 各稅核定資料 > 2. 遺產稅核定資料查詢 > 詳細記事戶口名簿、戶籍謄本", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["詳細記事戶口名簿、戶籍謄本"], key: "tax_history", targetTaxType: "estate_tax", targetIdentity: "minor", isReady: true },
-      { path: "查詢作業 > 1. 各稅核定資料 > 3. 贈與稅核定資料查詢", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["贈與稅核定資料查詢", "贈與稅核定"], key: "tax_history", targetTaxType: "gift_tax", isReady: true },
+      { path: "查詢作業 > 1. 各稅核定資料 > 3. 贈與稅核定資料查詢", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["贈與稅核定資料查詢"], key: "tax_history", targetTaxType: "gift_tax", isReady: true },
       { path: "查詢作業 > 1. 各稅核定資料 > 3. 贈與稅核定資料查詢 > 贈與人（國民）", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["贈與人", "國民"], key: "tax_history", targetTaxType: "gift_tax", targetIdentity: "local_citizen", isReady: true },
       { path: "查詢作業 > 1. 各稅核定資料 > 3. 贈與稅核定資料查詢 > 贈與人（外籍人士）", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["贈與人", "外籍人士", "外國人"], key: "tax_history", targetTaxType: "gift_tax", targetIdentity: "foreign_citizen", isReady: true },
       { path: "查詢作業 > 1. 各稅核定資料 > 3. 贈與稅核定資料查詢 > 贈與人（大陸人士）", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["贈與人", "大陸人士", "大陸地區人民"], key: "tax_history", targetTaxType: "gift_tax", targetIdentity: "mainland_citizen", isReady: true },
       { path: "查詢作業 > 1. 各稅核定資料 > 3. 贈與稅核定資料查詢 > 贈與人已死亡，由繼承人提出申請查詢者", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["贈與人已死亡", "繼承人"], key: "tax_history", targetTaxType: "gift_tax", targetIdentity: "heir_gift", isReady: true },
       { path: "查詢作業 > 1. 各稅核定資料 > 3. 贈與稅核定資料查詢 > 死亡診斷證明書、載有死亡日期之戶口名簿", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["死亡診斷證明書", "死亡證明", "載有死亡日期之戶口名簿"], key: "tax_history", targetTaxType: "gift_tax", targetIdentity: "heir_gift", isReady: true },
-      { path: "查詢作業 > 1. 各稅核定資料 > 4. 證券交易稅核定資料查詢", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["證券交易稅核定資料查詢", "證券交易稅"], key: "tax_history", targetTaxType: "securities_transaction_tax", isReady: true },
+      { path: "查詢作業 > 1. 各稅核定資料 > 4. 證券交易稅核定資料查詢", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["證券交易稅核定資料查詢"], key: "tax_history", targetTaxType: "securities_transaction_tax", isReady: true },
       { path: "查詢作業 > 1. 各稅核定資料 > 4. 證券交易稅核定資料查詢 > 代徵人（個人）", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["代徵人", "個人"], key: "tax_history", targetTaxType: "securities_transaction_tax", targetIdentity: "indiv", isReady: true },
       { path: "查詢作業 > 1. 各稅核定資料 > 4. 證券交易稅核定資料查詢 > 代徵人（營利事業）", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["代徵人", "營利事業"], key: "tax_history", targetTaxType: "securities_transaction_tax", targetIdentity: "corp_biz", isReady: true },
-      { path: "查詢作業 > 1. 各稅核定資料 > 5. 期貨交易稅核定資料查詢", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["期貨交易稅核定資料查詢", "期貨交易稅"], key: "tax_history", targetTaxType: "futures_transaction_tax", isReady: true },
+      { path: "查詢作業 > 1. 各稅核定資料 > 5. 期貨交易稅核定資料查詢", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["期貨交易稅核定資料查詢"], key: "tax_history", targetTaxType: "futures_transaction_tax", isReady: true },
       { path: "查詢作業 > 1. 各稅核定資料 > 5. 期貨交易稅核定資料查詢 > 納稅義務人（個人）", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["納稅義務人", "個人"], key: "tax_history", targetTaxType: "futures_transaction_tax", targetIdentity: "individual", isReady: true },
       { path: "查詢作業 > 1. 各稅核定資料 > 5. 期貨交易稅核定資料查詢 > 納稅義務人（營利事業）", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["納稅義務人", "營利事業"], key: "tax_history", targetTaxType: "futures_transaction_tax", targetIdentity: "corp_biz", isReady: true },
-      { path: "查詢作業 > 1. 各稅核定資料 > 6. 菸酒稅核定資料查詢", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["菸酒稅核定資料查詢", "菸酒稅"], key: "tax_history", targetTaxType: "tobacco_alcohol_tax", isReady: true },
+      { path: "查詢作業 > 1. 各稅核定資料 > 6. 菸酒稅核定資料查詢", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["菸酒稅核定資料查詢"], key: "tax_history", targetTaxType: "tobacco_alcohol_tax", isReady: true },
       { path: "查詢作業 > 1. 各稅核定資料 > 6. 菸酒稅核定資料查詢 > 納稅義務人（個人）", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["納稅義務人", "個人"], key: "tax_history", targetTaxType: "tobacco_alcohol_tax", targetIdentity: "individual", isReady: true },
       { path: "查詢作業 > 1. 各稅核定資料 > 6. 菸酒稅核定資料查詢 > 納稅義務人（營利事業）", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["納稅義務人", "營利事業"], key: "tax_history", targetTaxType: "tobacco_alcohol_tax", targetIdentity: "corp_biz", isReady: true },
-      { path: "查詢作業 > 1. 各稅核定資料 > 7. 小規模營利事業營業額核定資料查詢", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["小規模營利事業營業額核定資料查詢", "小規模營利事業", "小規模營業額核定"], key: "tax_history", targetTaxType: "small_business_sales_tax", isReady: true },
+      { path: "查詢作業 > 1. 各稅核定資料 > 7. 小規模營利事業營業額核定資料查詢", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["小規模營利事業營業額核定資料查詢", "小規模營業額核定"], key: "tax_history", targetTaxType: "small_business_sales_tax", isReady: true },
       { path: "查詢作業 > 1. 各稅核定資料 > 7. 小規模營利事業營業額核定資料查詢 > 負責人", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["營利事業", "負責人"], key: "tax_history", targetTaxType: "small_business_sales_tax", targetIdentity: "corp", isReady: true },
-      { path: "查詢作業 > 1. 各稅核定資料 > 8. 貨物稅核定資料查詢", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["貨物稅核定資料查詢", "貨物稅"], key: "tax_history", targetTaxType: "commodity_tax", isReady: true },
+      { path: "查詢作業 > 1. 各稅核定資料 > 8. 貨物稅核定資料查詢", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["貨物稅核定資料查詢"], key: "tax_history", targetTaxType: "commodity_tax", isReady: true },
       { path: "查詢作業 > 1. 各稅核定資料 > 8. 貨物稅核定資料查詢 > 納稅義務人（個人）", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["納稅義務人", "個人"], key: "tax_history", targetTaxType: "commodity_tax", targetIdentity: "individual", isReady: true },
       { path: "查詢作業 > 1. 各稅核定資料 > 8. 貨物稅核定資料查詢 > 納稅義務人（營利事業）", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["納稅義務人", "營利事業"], key: "tax_history", targetTaxType: "commodity_tax", targetIdentity: "corp_biz", isReady: true },
-      { path: "查詢作業 > 1. 各稅核定資料 > 9. 營業稅核定資料查詢", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["營業稅核定資料查詢", "營業稅核定", "營業稅"], key: "tax_history", targetTaxType: "business_tax", isReady: true },
+      { path: "查詢作業 > 1. 各稅核定資料 > 9. 營業稅核定資料查詢", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["營業稅核定資料查詢"], key: "tax_history", targetTaxType: "business_tax", isReady: true },
       { path: "查詢作業 > 1. 各稅核定資料 > 9. 營業稅核定資料查詢 > 納稅義務人（個人）", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["納稅義務人", "個人"], key: "tax_history", targetTaxType: "business_tax", targetIdentity: "individual", isReady: true },
       { path: "查詢作業 > 1. 各稅核定資料 > 9. 營業稅核定資料查詢 > 納稅義務人（營利事業）", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["納稅義務人", "營利事業"], key: "tax_history", targetTaxType: "business_tax", targetIdentity: "corp_biz", isReady: true },
 
@@ -2721,18 +2721,18 @@ withholding_setup: {
       { path: "查詢作業 > 3. 個人綜合所得稅各類所得資料清單查詢 > 納稅義務人（外籍人士） > 護照、居留證", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["護照、居留證"], key: "income_list", targetIdentity: "foreign", isReady: true },
       { path: "查詢作業 > 3. 個人綜合所得稅各類所得資料清單查詢 > 納稅義務人（大陸人士）", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["所得清單 大陸人士", "大陸地區人民所得清單"], key: "income_list", targetIdentity: "mainland", isReady: true },
       { path: "查詢作業 > 3. 個人綜合所得稅各類所得資料清單查詢 > 納稅義務人（大陸人士） > 出境許可證或居留證", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["出境許可證或居留證"], key: "income_list", targetIdentity: "mainland", isReady: true },
-      { path: "查詢作業 > 3. 個人綜合所得稅各類所得資料清單查詢 > 受在監者委託查調之受託人", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["受在監者委託查調之受託人", "在監者", "受託人", "在監證明書", "矯正機關委託證明書"], key: "income_list", targetIdentity: "incarcerated_trustee", isReady: true },
-      { path: "查詢作業 > 3. 個人綜合所得稅各類所得資料清單查詢 > 監護人（代查調受監護宣告人）", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["監護人", "受監護宣告人", "監護宣告", "法院裁定監護記事", "法院民事裁定", "確定證明"], key: "income_list", targetIdentity: "guardian_declared", isReady: true },
-      { path: "查詢作業 > 3. 個人綜合所得稅各類所得資料清單查詢 > 查調未成年子女案件", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["未成年子女","未成年人"], key: "income_list", targetIdentity: "minor", isReady: true },
+      { path: "查詢作業 > 3. 個人綜合所得稅各類所得資料清單查詢 > 受在監者委託查調之受託人", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["受在監者委託查調之受託人", "在監證明書", "矯正機關委託證明書"], key: "income_list", targetIdentity: "incarcerated_trustee", isReady: true },
+      { path: "查詢作業 > 3. 個人綜合所得稅各類所得資料清單查詢 > 監護人（代查調受監護宣告人）", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["監護人", "受監護宣告人", "法院裁定監護記事", "法院民事裁定", "確定證明"], key: "income_list", targetIdentity: "guardian_declared", isReady: true },
+      { path: "查詢作業 > 3. 個人綜合所得稅各類所得資料清單查詢 > 查調未成年子女案件", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["未成年子女", "未成年人"], key: "income_list", targetIdentity: "minor", isReady: true },
       { path: "查詢作業 > 3. 個人綜合所得稅各類所得資料清單查詢 > 查調未成年子女案件 > 詳細記事戶口名簿、戶籍謄本", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["詳細記事戶口名簿、戶籍謄本"], key: "income_list", targetIdentity: "minor", isReady: true },
-      { path: "查詢作業 > 4. 個人財產歸戶資料查詢 > 納稅義務人（個人）", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["財產歸戶 國民", "個人財產歸戶", "個人財產歸戶資料查詢 國民"], key: "property_list", targetIdentity: "citizen", isReady: true },
+      { path: "查詢作業 > 4. 個人財產歸戶資料查詢 > 納稅義務人（個人）", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["財產歸戶 國民", "個人財產歸戶資料查詢 國民"], key: "property_list", targetIdentity: "citizen", isReady: true },
       { path: "查詢作業 > 4. 個人財產歸戶資料查詢 > 納稅義務人（外籍人士）", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["財產歸戶 外籍人士", "外國人財產歸戶"], key: "property_list", targetIdentity: "foreign", isReady: true },
       { path: "查詢作業 > 4. 個人財產歸戶資料查詢 > 納稅義務人（外籍人士） > 護照、居留證", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["護照、居留證"], key: "property_list", targetIdentity: "foreign", isReady: true },
       { path: "查詢作業 > 4. 個人財產歸戶資料查詢 > 納稅義務人（大陸人士）", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["財產歸戶 大陸人士", "大陸地區人民財產歸戶"], key: "property_list", targetIdentity: "mainland", isReady: true },
       { path: "查詢作業 > 4. 個人財產歸戶資料查詢 > 納稅義務人（大陸人士） > 出境許可證或居留證", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["出境許可證或居留證"], key: "property_list", targetIdentity: "mainland", isReady: true },
-      { path: "查詢作業 > 4. 個人財產歸戶資料查詢 > 受在監者委託查調之受託人", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["受在監者委託查調之受託人", "在監者", "受託人", "在監證明書", "矯正機關委託證明書"], key: "property_list", targetIdentity: "incarcerated_trustee", isReady: true },
-      { path: "查詢作業 > 4. 個人財產歸戶資料查詢 > 監護人（代查調受監護宣告人）", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["監護人", "受監護宣告人", "監護宣告", "法院裁定監護記事", "法院民事裁定", "確定證明"], key: "property_list", targetIdentity: "guardian_declared", isReady: true },
-      { path: "查詢作業 > 4. 個人財產歸戶資料查詢 > 查調未成年子女案件", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["未成年子女","未成年人"], key: "property_list", targetIdentity: "minor", isReady: true },
+      { path: "查詢作業 > 4. 個人財產歸戶資料查詢 > 受在監者委託查調之受託人", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["受在監者委託查調之受託人", "在監證明書", "矯正機關委託證明書"], key: "property_list", targetIdentity: "incarcerated_trustee", isReady: true },
+      { path: "查詢作業 > 4. 個人財產歸戶資料查詢 > 監護人（代查調受監護宣告人）", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["監護人", "受監護宣告人", "法院裁定監護記事", "法院民事裁定", "確定證明"], key: "property_list", targetIdentity: "guardian_declared", isReady: true },
+      { path: "查詢作業 > 4. 個人財產歸戶資料查詢 > 查調未成年子女案件", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["未成年子女", "未成年人"], key: "property_list", targetIdentity: "minor", isReady: true },
       { path: "查詢作業 > 4. 個人財產歸戶資料查詢 > 查調未成年子女案件 > 詳細記事戶口名簿、戶籍謄本", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["詳細記事戶口名簿、戶籍謄本"], key: "property_list", targetIdentity: "minor", isReady: true },
       { path: "查詢作業 > 5. 被繼承人財產、所得及贈與資料查詢 > 繼承人（滿18歲之個人）", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["繼承人", "滿18歲", "個人"], key: "deceased_data", targetIdentity: "citizen", isReady: true },
       { path: "查詢作業 > 5. 被繼承人財產、所得及贈與資料查詢 > 繼承人（大陸地區人民）", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["大陸人", "大陸地區"], key: "deceased_data", targetIdentity: "mainland", isReady: true },
@@ -2740,12 +2740,12 @@ withholding_setup: {
       { path: "查詢作業 > 5. 被繼承人財產、所得及贈與資料查詢 > 繼承人（外籍人士）", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["外籍人士", "外國人"], key: "deceased_data", targetIdentity: "foreign", isReady: true },
       { path: "查詢作業 > 5. 被繼承人財產、所得及贈與資料查詢 > 繼承人（未成年人）", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["繼承人（未成年人）", "未成年繼承人", "法定代理人", "監護人", "詳細記事戶口名簿", "詳細記事戶籍謄本"], key: "deceased_data", targetIdentity: "minor", isReady: true },
       { path: "查詢作業 > 5. 被繼承人財產、所得及贈與資料查詢 > > 死亡診斷證明書、載有死亡日期之戶口名簿影本", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["死亡診斷證明書", "死亡證明", "載有死亡日期之戶口名簿"], key: "deceased_data", targetIdentity: "citizen", isReady: true },
-      { path: "查詢作業 > 5. 被繼承人財產、所得及贈與資料查詢 > > 被繼承人除戶謄本", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["被繼承人除戶謄本", "除戶謄本", "被繼承人除戶"], key: "deceased_data", targetIdentity: "citizen", isReady: true },
-      { path: "查詢作業 > 5. 被繼承人財產、所得及贈與資料查詢 > > 與被繼承人親屬關係證明文件", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: [ "親屬關係證明文件", "親屬關係證明"], key: "deceased_data", targetIdentity: "citizen", isReady: true },
+      { path: "查詢作業 > 5. 被繼承人財產、所得及贈與資料查詢 > > 被繼承人除戶謄本", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["被繼承人除戶謄本"], key: "deceased_data", targetIdentity: "citizen", isReady: true },
+      { path: "查詢作業 > 5. 被繼承人財產、所得及贈與資料查詢 > > 與被繼承人親屬關係證明文件", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["親屬關係證明文件"], key: "deceased_data", targetIdentity: "citizen", isReady: true },
       { path: "查詢作業 > 6. 債權人查調債務人課稅資料查詢 > 債權人（個人）", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["債權人", "個人"], key: "creditor_data", targetIdentity: "citizen", isReady: true },
       { path: "查詢作業 > 6. 債權人查調債務人課稅資料查詢 > 債權人（營利事業）", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["債權人（營利事業）", "營利事業債權人", "公司債權人", "主管機關最新核准設立文件"], key: "creditor_data", targetIdentity: "corp_biz", isReady: true },
       { path: "查詢作業 > 6. 債權人查調債務人課稅資料查詢 > 債權人（機關團體）", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["債權人（機關團體）", "機關團體債權人", "法人登記證", "立案證書"], key: "creditor_data", targetIdentity: "corp_group", isReady: true },
-      { path: "查詢作業 > 6. 債權人查調債務人課稅資料查詢 > 債權人（公寓大廈管理委員會）", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["債權人（公寓大廈管理委員會）", "公寓大廈管理委員會", "管理委員會債權人", "當事人資格證明文件"], key: "creditor_data", targetIdentity: "condo_committee", isReady: true },
+      { path: "查詢作業 > 6. 債權人查調債務人課稅資料查詢 > 債權人（公寓大廈管理委員會）", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["債權人（公寓大廈管理委員會）", "管理委員會債權人", "當事人資格證明文件"], key: "creditor_data", targetIdentity: "condo_committee", isReady: true },
       { path: "查詢作業 > 6. 債權人查調債務人課稅資料查詢 > 債權人（未成年人）", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["債權人（未成年人）", "未成年債權人", "法定代理人", "監護人"], key: "creditor_data", targetIdentity: "minor", isReady: true },
       { path: "查詢作業 > 6. 債權人查調債務人課稅資料查詢 > > 債權人查調債務人財產及所得資料申請書", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["債權人查調債務人財產及所得資料申請書"], key: "creditor_data", targetIdentity: "citizen", isReady: true },
       { path: "查詢作業 > 6. 債權人查調債務人課稅資料查詢 > > 司法機關民事判決暨確定證明書", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["司法機關民事判決暨確定證明書"], key: "creditor_data", targetIdentity: "citizen", isReady: true },
@@ -2755,8 +2755,8 @@ withholding_setup: {
       { path: "查詢作業 > 7. 綜合所得稅稅籍查詢 > 納稅義務人（個人）", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["個人"], key: "tax_status", targetIdentity: "indiv", isReady: true },
       { path: "查詢作業 > 7. 綜合所得稅稅籍查詢 > 納稅義務人（大陸人士）", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["綜合所得稅稅籍查詢 大陸人士", "大陸地區人民綜所稅稅籍"], key: "tax_status", targetIdentity: "mainland", isReady: true },
       { path: "查詢作業 > 7. 綜合所得稅稅籍查詢 > 納稅義務人（大陸人士） > 出境許可證或居留證", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["出境許可證或居留證"], key: "tax_status", targetIdentity: "mainland", isReady: true },
-      { path: "查詢作業 > 7. 綜合所得稅稅籍查詢 > 納稅義務人（外籍人士）", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["綜合所得稅稅籍查詢 外籍人士", "外籍人士", "外國人", "護照", "居留證"], key: "tax_status", targetIdentity: "foreign", isReady: true },
-      { path: "查詢作業 > 8. 營業人暨扣繳單位稅籍查詢 > 營利事業或扣繳單位", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: [ "營利事業或扣繳單位"], key: "business_reg", targetIdentity: "corp", isReady: true },
+      { path: "查詢作業 > 7. 綜合所得稅稅籍查詢 > 納稅義務人（外籍人士）", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["綜合所得稅稅籍查詢 外籍人士", "外國人", "護照", "居留證"], key: "tax_status", targetIdentity: "foreign", isReady: true },
+      { path: "查詢作業 > 8. 營業人暨扣繳單位稅籍查詢 > 營利事業或扣繳單位", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["營利事業或扣繳單位"], key: "business_reg", targetIdentity: "corp", isReady: true },
       { path: "查詢作業 > 9. 全國贈與資料查詢 > 贈與人（國民）", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["贈與人", "國民"], key: "gift_tax", targetIdentity: "local_citizen", isReady: true },
       { path: "查詢作業 > 9. 全國贈與資料查詢 > 贈與人（外籍人士）", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["外籍人士", "外國人"], key: "gift_tax", targetIdentity: "foreign_citizen", isReady: true },
       { path: "查詢作業 > 9. 全國贈與資料查詢 > 贈與人（大陸人士）", badgeText: "查詢作業", badgeClass: "bg-blue-100 text-blue-800", keywords: ["大陸人士", "大陸地區人民"], key: "gift_tax", targetIdentity: "mainland_citizen", isReady: true },
@@ -2766,8 +2766,8 @@ withholding_setup: {
       { path: "申辦作業 > 1. 遺產稅延期申報 > 繼承人（滿18歲之個人） > 死亡診斷證明書或載有死亡日期之戶口名簿", badgeText: "申辦作業", badgeClass: "bg-purple-100 text-purple-900", keywords: ["死亡診斷證明書", "死亡證明", "載有死亡日期之戶口名簿"], key: "estate_tax_extension", targetIdentity: "citizen", isReady: true },
       { path: "申辦作業 > 1. 遺產稅延期申報 > 繼承人（大陸地區人民）", badgeText: "申辦作業", badgeClass: "bg-purple-100 text-purple-900", keywords: ["繼承人", "大陸地區人民", "大陸人士"], key: "estate_tax_extension", targetIdentity: "mainland", isReady: true },
       { path: "申辦作業 > 1. 遺產稅延期申報 > 繼承人（大陸地區人民） > 內政部移民署核發之臺灣地區入出境許可證/居留證正本（※有效期間內）", badgeText: "申辦作業", badgeClass: "bg-purple-100 text-purple-900", keywords: ["入出境許可證或居留證"], key: "estate_tax_extension", targetIdentity: "mainland", isReady: true }, 
-      { path: "申辦作業 > 1. 遺產稅延期申報 > 繼承人（大陸籍配偶）", badgeText: "申辦作業", badgeClass: "bg-purple-100 text-purple-900", keywords: ["繼承人（大陸籍配偶）", "大陸籍配偶", "親屬關係證明", "海峽交流基金會驗證"], key: "estate_tax_extension", targetIdentity: "mainland_spouse", isReady: true },
-      { path: "申辦作業 > 1. 遺產稅延期申報 > 繼承人（外籍人士）", badgeText: "申辦作業", badgeClass: "bg-purple-100 text-purple-900", keywords: ["繼承人（外籍人士）", "外籍繼承人", "外籍人士", "護照", "駐外機構簽證"], key: "estate_tax_extension", targetIdentity: "foreign", isReady: true },
+      { path: "申辦作業 > 1. 遺產稅延期申報 > 繼承人（大陸籍配偶）", badgeText: "申辦作業", badgeClass: "bg-purple-100 text-purple-900", keywords: ["繼承人（大陸籍配偶）", "親屬關係證明", "海峽交流基金會驗證"], key: "estate_tax_extension", targetIdentity: "mainland_spouse", isReady: true },
+      { path: "申辦作業 > 1. 遺產稅延期申報 > 繼承人（外籍人士）", badgeText: "申辦作業", badgeClass: "bg-purple-100 text-purple-900", keywords: ["繼承人（外籍人士）", "外籍繼承人", "護照", "駐外機構簽證"], key: "estate_tax_extension", targetIdentity: "foreign", isReady: true },
       { path: "申辦作業 > 1. 遺產稅延期申報 > 繼承人（未成年人）", badgeText: "申辦作業", badgeClass: "bg-purple-100 text-purple-900", keywords: ["繼承人", "未成年人", "法定代理人", "監護人"], key: "estate_tax_extension", targetIdentity: "minor", isReady: true },
       { path: "申辦作業 > 2. 贈與稅延期申報 > 贈與人（國民）", badgeText: "申辦作業", badgeClass: "bg-purple-100 text-purple-900", keywords: ["贈與人", "國民"], key: "gift_tax_extension", targetIdentity: "local_citizen", isReady: true },
       { path: "申辦作業 > 2. 贈與稅延期申報 > 贈與人（外籍人士）", badgeText: "申辦作業", badgeClass: "bg-purple-100 text-purple-900", keywords: ["外籍人士", "外國人"], key: "gift_tax_extension", targetIdentity: "foreign_citizen", isReady: true },
@@ -2790,8 +2790,8 @@ withholding_setup: {
       { path: "核發書證 > 1. 各項稅款補發稅單 > 營利事業", badgeText: "核發書證", badgeClass: "bg-teal-100 text-teal-800", keywords: ["營利事業", "公司"], key: "issuance_item1", targetIdentity: "corp_biz", isReady: true },
       { path: "核發書證 > 1. 各項稅款補發稅單 > 機關團體", badgeText: "核發書證", badgeClass: "bg-teal-100 text-teal-800", keywords: ["機關團體", "法人"], key: "issuance_item1", targetIdentity: "corp_group", isReady: true },
       { path: "核發書證 > 2. 補發遺產稅不動產公同共有同意移轉證明書 > 繼承人（滿18歲之個人） > 死亡診斷證明書、載有死亡日期之戶口名簿影本", badgeText: "核發書證", badgeClass: "bg-teal-100 text-teal-800", keywords: ["死亡診斷證明書", "死亡證明", "載有死亡日期之戶口名簿"], key: "issuance_item2", targetIdentity: "citizen", isReady: true },
-      { path: "核發書證 > 2. 補發遺產稅不動產公同共有同意移轉證明書 > 繼承人（滿18歲之個人） > 被繼承人除戶謄本", badgeText: "核發書證", badgeClass: "bg-teal-100 text-teal-800", keywords: ["被繼承人除戶謄本", "除戶謄本", "被繼承人除戶"], key: "issuance_item2", targetIdentity: "citizen", isReady: true },
-      { path: "核發書證 > 2. 補發遺產稅不動產公同共有同意移轉證明書 > 繼承人（滿18歲之個人） > 與被繼承人親屬關係證明文件", badgeText: "核發書證", badgeClass: "bg-teal-100 text-teal-800", keywords: ["親屬關係證明文件", "親屬關係證明"], key: "issuance_item2", targetIdentity: "citizen", isReady: true },
+      { path: "核發書證 > 2. 補發遺產稅不動產公同共有同意移轉證明書 > 繼承人（滿18歲之個人） > 被繼承人除戶謄本", badgeText: "核發書證", badgeClass: "bg-teal-100 text-teal-800", keywords: ["被繼承人除戶謄本"], key: "issuance_item2", targetIdentity: "citizen", isReady: true },
+      { path: "核發書證 > 2. 補發遺產稅不動產公同共有同意移轉證明書 > 繼承人（滿18歲之個人） > 與被繼承人親屬關係證明文件", badgeText: "核發書證", badgeClass: "bg-teal-100 text-teal-800", keywords: ["親屬關係證明文件"], key: "issuance_item2", targetIdentity: "citizen", isReady: true },
       { path: "核發書證 > 2. 補發遺產稅不動產公同共有同意移轉證明書 > 繼承人（大陸地區人民）", badgeText: "核發書證", badgeClass: "bg-teal-100 text-teal-800", keywords: ["大陸人", "大陸地區"], key: "issuance_item2", targetIdentity: "mainland", isReady: true },
       { path: "核發書證 > 2. 補發遺產稅不動產公同共有同意移轉證明書 > 繼承人（大陸籍配偶）", badgeText: "核發書證", badgeClass: "bg-teal-100 text-teal-800", keywords: ["大陸籍", "配偶"], key: "issuance_item2", targetIdentity: "mainland_spouse", isReady: true },
       { path: "核發書證 > 2. 補發遺產稅不動產公同共有同意移轉證明書 > 繼承人（外籍人士）", badgeText: "核發書證", badgeClass: "bg-teal-100 text-teal-800", keywords: ["外籍人士", "外國人"], key: "issuance_item2", targetIdentity: "foreign", isReady: true },
@@ -2813,13 +2813,13 @@ withholding_setup: {
       { path: "核發書證 > 8. 補發贈與稅證明書 > 贈與人已死亡，由繼承人提出申請查詢者", badgeText: "核發書證", badgeClass: "bg-teal-100 text-teal-800", keywords: ["贈與人已死亡", "繼承人"], key: "issuance_item8", targetIdentity: "heir_gift", isReady: true },
       { path: "核發書證 > 9. 核發繳稅證明 > 納稅義務人（營利事業）", badgeText: "核發書證", badgeClass: "bg-teal-100 text-teal-800", keywords: ["營利事業", "公司"], key: "issuance_item9", targetIdentity: "corp_biz", isReady: true },
       { path: "核發書證 > 9. 核發繳稅證明 > 納稅義務人（機關團體）", badgeText: "核發書證", badgeClass: "bg-teal-100 text-teal-800", keywords: ["機關團體", "法人"], key: "issuance_item9", targetIdentity: "corp_group", isReady: true },
-      { path: "核發書證 > 10. 核發中、英個人房屋土地交易所得稅納稅繳稅證明 > 無居留證之外僑", badgeText: "核發書證", badgeClass: "bg-teal-100 text-teal-800", keywords: ["無居留證之外僑", "外僑"], key: "issuance_item10", targetIdentity: "foreign_no_permit", isReady: true },
+      { path: "核發書證 > 10. 核發中、英個人房屋土地交易所得稅納稅繳稅證明 > 無居留證之外僑", badgeText: "核發書證", badgeClass: "bg-teal-100 text-teal-800", keywords: ["無居留證之外僑"], key: "issuance_item10", targetIdentity: "foreign_no_permit", isReady: true },
       { path: "核發書證 > 10. 核發中、英個人房屋土地交易所得稅納稅繳稅證明 > 申請人如屬未成年者", badgeText: "核發書證", badgeClass: "bg-teal-100 text-teal-800", keywords: ["未成年者", "未成年人", "法定代理人", "監護人"], key: "issuance_item10", targetIdentity: "minor", isReady: true },
 
       { path: "其他作業 > 1. 查調即時通知 > 納稅義務人（個人 含限制行為能力人）", badgeText: "其他作業", badgeClass: "bg-other-100 text-other-800", keywords: ["限制行為能力人"], key: "instant_notify", targetIdentity: "local", isReady: true },
       { path: "其他作業 > 1. 查調即時通知 > 納稅義務人（外籍人士） > 護照或居留證", badgeText: "其他作業", badgeClass: "bg-other-100 text-other-800", keywords: ["護照或居留證"], key: "instant_notify", targetIdentity: "foreign", isReady: true },
       { path: "其他作業 > 1. 查調即時通知 > 納稅義務人（大陸人士） > 入出境許可證或居留證", badgeText: "其他作業", badgeClass: "bg-other-100 text-other-800", keywords: ["入出境許可證或居留證"], key: "instant_notify", targetIdentity: "mainland", isReady: true },
-      { path: "其他作業 > 1. 查調即時通知 > 未成年人之法定代理人親自申請", badgeText: "其他作業", badgeClass: "bg-other-100 text-other-800", keywords: ["未成年子女","未成年人之法定代理人"], key: "instant_notify", targetIdentity: "minor", isReady: true },
+      { path: "其他作業 > 1. 查調即時通知 > 未成年人之法定代理人親自申請", badgeText: "其他作業", badgeClass: "bg-other-100 text-other-800", keywords: ["未成年子女", "未成年人之法定代理人"], key: "instant_notify", targetIdentity: "minor", isReady: true },
       { path: "其他作業 > 1. 查調即時通知 > 未成年人之法定代理人親自申請 > 詳細記事戶口名簿、戶籍謄本", badgeText: "其他作業", badgeClass: "bg-other-100 text-other-800", keywords: ["詳細記事戶口名簿、戶籍謄本"], key: "instant_notify", targetIdentity: "minor", isReady: true },
       { path: "其他作業 > 2. 限制他人代理本人查調所得、財產資料 > 1. 身分證遺失，恐遭冒用 > 戶政或警察等相關機關之證明文件", badgeText: "其他作業", badgeClass: "bg-other-100 text-other-800", keywords: ["身分證遺失", "身分證遭竊", "喪失", "冒用變造", "戶政", "警察"], key: "other_proxy_restriction", targetIdentity: "self", targetReason: "lost_stolen", isReady: true },
       { path: "其他作業 > 2. 限制他人代理本人查調所得、財產資料 > 2. 身分證遭利用，涉貸款或信用卡詐財 > 法院或金融機構等相關證明文件", badgeText: "其他作業", badgeClass: "bg-other-100 text-other-800", keywords: ["經手人", "同居人", "貸款", "信用卡詐財", "法院", "金融機構"], key: "other_proxy_restriction", targetIdentity: "self", targetReason: "misused_by_handler", isReady: true },
@@ -2856,6 +2856,17 @@ withholding_setup: {
       return result;
     }
 
+    // 移除已被較完整關鍵字涵蓋的短詞；搜尋採包含比對，保留完整詞即可支援短詞輸入。
+    function removeContainedKeywords(values = []) {
+      const unique = uniqueStrings(values);
+      const normalized = unique.map(value => ({ value, key: normalizeSearchText(value) }));
+      return normalized
+        .filter((entry, index) => !normalized.some((other, otherIndex) =>
+          otherIndex !== index && other.key.length > entry.key.length && other.key.includes(entry.key)
+        ))
+        .map(entry => entry.value);
+    }
+
     function getCanonicalApplicantName(item) {
       const data = (item.key === "tax_history" && item.targetTaxType)
         ? getTaxHistoryData(item.targetTaxType)
@@ -2879,6 +2890,34 @@ withholding_setup: {
       }
       return text;
     }
+
+    // 第二頁搜尋列：將 Word 用途全文與重點詞句加入各主項目的搜尋關鍵字。
+    // 僅索引兩層路徑的主項目，搜尋用途時顯示「作業類別 > 項目名稱」，
+    // 不會把用途關鍵字擴散到第三頁的文件細項，也不會更改顯示文字。
+    const purposeSearchKeywords = {
+      tax_history: ["核定情形"],
+      tax_arrears: ["繳稅情形", "欠稅金額", "退稅兌領情形"],
+      income_list: ["社會救助", "銀行貸款", "投資理財規劃"],
+      property_list: ["社會救助", "銀行貸款", "投資理財規劃"],
+      deceased_data: ["遺產稅申報"],
+      creditor_data: ["債權確定", "債務人財產", "所得課稅資料", "強制執行"],
+      tax_status: ["以前年度綜合所得稅設籍", "扶養親屬"],
+      estate_tax_extension: ["遺產稅申報期限", "逾期申報受罰"],
+      gift_tax_extension: ["贈與稅申報期限", "逾期申報受罰"],
+      withholding_setup: ["非營利事業單位", "開立銀行帳戶", "所得稅扣繳申報"],
+      issuance_item1: ["繳清稅款"],
+      issuance_item2: ["不動產公同共有繼承登記"],
+      issuance_item3: ["金融機構存款利息", "儲蓄性質信託資金收益", "27萬元限額內免扣繳登記"],
+      issuance_item4: ["銀行貸款", "信用卡", "境外抵稅", "移民"],
+      issuance_item5: ["工程招標", "遷移地址", "減資", "註銷", "個人投資理財"],
+      issuance_item6: ["年度申報", "各類所得扣繳憑單", "扣繳稅款報繳證明"],
+      issuance_item7: ["申請用途依需要而定", "不可做為繼承人身分證明", "不可做為遺產產權證明"],
+      issuance_item8: ["贈與稅證明書正本遺失", "申請補發", "財產產權移轉登記"],
+      issuance_item9: [],
+      issuance_item10: [],
+      instant_notify: ["所得資料被查調", "財產資料被查調", "主動通知", "立即通知"],
+      // business_reg、gift_tax、other_proxy_restriction 的用途欄原本空白，故不新增用途關鍵字。
+    };
 
     deepSearchDatabase.forEach(item => {
       const originalColumns = item.path
@@ -2939,6 +2978,11 @@ withholding_setup: {
       item.path = displayColumns.join(" > ");
 
       const preservedKeywords = Array.isArray(item.keywords) ? [...item.keywords] : [];
+      const isMainServiceEntry = originalColumns.length === 2;
+      if (isMainServiceEntry && Array.isArray(purposeSearchKeywords[item.key])) {
+        preservedKeywords.push(...purposeSearchKeywords[item.key]);
+      }
+      const optimizedKeywords = removeContainedKeywords(preservedKeywords);
       const taxHistoryApplicantOnly = isTaxHistoryEntry && applicantOnly;
 
       item.searchFields = {
@@ -2947,11 +2991,11 @@ withholding_setup: {
         category,
         applicant,
         detail,
-        aliases: uniqueStrings(taxHistoryApplicantOnly ? [] : preservedKeywords)
+        aliases: uniqueStrings(taxHistoryApplicantOnly ? [] : optimizedKeywords)
       };
 
       // 申請人名稱不會作為文件前綴或自動新增關鍵字；保留原本明確指定的關鍵字。
-      item.keywords = taxHistoryApplicantOnly ? [] : preservedKeywords;
+      item.keywords = taxHistoryApplicantOnly ? [] : optimizedKeywords;
 
       // 搜尋來源：作業區、項目名稱、文件細項及原先明確指定的少量同義詞。
       // 不將申請人欄位自動加入索引，避免「營利事業、公司」等詞造成過度命中。
